@@ -1,0 +1,2937 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CodeByGS — Websites & Apps Made Simple for Your Business</title>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+              display: ["Plus Jakarta Sans", "sans-serif"],
+            },
+            colors: {
+              cream: "#FAF9F6",
+              ink: "#0F172A",
+              indigoBrand: "#4F46E5",
+              emeraldBrand: "#10B981",
+              amberSoft: "#F59E0B",
+            },
+            boxShadow: {
+              soft: "0 12px 35px -10px rgba(15, 23, 42, 0.08)",
+              lift: "0 20px 45px -12px rgba(79, 70, 229, 0.16)",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        background-color: #faf9f6;
+        color: #0f172a;
+        font-family: "Inter", sans-serif;
+        overflow-x: hidden;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      .font-display {
+        font-family: "Plus Jakarta Sans", sans-serif;
+      }
+
+      /* Subtle warm dot pattern background */
+      .bg-dots {
+        background-image: radial-gradient(
+          rgba(79, 70, 229, 0.09) 1.5px,
+          transparent 1.5px
+        );
+        background-size: 28px 28px;
+      }
+
+      /* Floating animations for Hero SVG scene */
+      @keyframes floatSlow {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+      @keyframes floatMedium {
+        0%,
+        100% {
+          transform: translateY(0px) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-7px) rotate(1deg);
+        }
+      }
+      @keyframes pulseRing {
+        0% {
+          transform: scale(0.95);
+          opacity: 0.7;
+        }
+        70% {
+          transform: scale(1.25);
+          opacity: 0;
+        }
+        100% {
+          transform: scale(1.25);
+          opacity: 0;
+        }
+      }
+      @keyframes dashMove {
+        to {
+          stroke-dashoffset: -40;
+        }
+      }
+      @keyframes rocketBob {
+        0%,
+        100% {
+          transform: translateY(0px) rotate(-2deg);
+        }
+        50% {
+          transform: translateY(-6px) rotate(2deg);
+        }
+      }
+      @keyframes drawLine {
+        from {
+          stroke-dashoffset: 320;
+        }
+        to {
+          stroke-dashoffset: 0;
+        }
+      }
+
+      .animate-float-slow {
+        animation: floatSlow 5.5s ease-in-out infinite;
+      }
+      .animate-float-medium {
+        animation: floatMedium 4.2s ease-in-out infinite;
+      }
+      .animate-float-delay {
+        animation: floatSlow 5s ease-in-out 1.2s infinite;
+      }
+      .animate-pulse-ring {
+        animation: pulseRing 2.4s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+      }
+      .animate-dash {
+        animation: dashMove 1.6s linear infinite;
+      }
+      .animate-rocket {
+        animation: rocketBob 2.8s ease-in-out infinite;
+      }
+
+      .wavy-underline path {
+        stroke-dasharray: 320;
+        stroke-dashoffset: 320;
+        animation: drawLine 1.1s ease-out 0.25s forwards;
+      }
+
+      /* Scroll reveal */
+      .reveal {
+        opacity: 0;
+        transform: translateY(24px);
+        transition:
+          opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+          transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Glass nav & cards */
+      .glass-nav {
+        background: rgba(250, 249, 246, 0.85);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+      }
+
+      /* Before/After Slider Styles */
+      .ba-container {
+        position: relative;
+        user-select: none;
+        touch-action: none;
+      }
+      .ba-after {
+        clip-path: inset(0 0 0 50%);
+      }
+      .ba-handle {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        width: 4px;
+        background: #4f46e5;
+        transform: translateX(-50%);
+        cursor: ew-resize;
+        z-index: 20;
+      }
+      .ba-knob {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 48px;
+        height: 48px;
+        border-radius: 9999px;
+        background: #4f46e5;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 8px 25px rgba(79, 70, 229, 0.4);
+        border: 4px solid #fff;
+      }
+
+      /* Toast */
+      #toast {
+        transform: translateY(130%);
+        opacity: 0;
+        transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      #toast.show {
+        transform: translateY(0);
+        opacity: 1;
+      }
+
+      /* Portfolio video showcase: use each video's native aspect ratio to avoid blank bars above/below. */
+      .portfolio-video-wrap {
+        padding-bottom: 0;
+      }
+      .portfolio-video-stage {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        margin: 0;
+        overflow: hidden;
+        background: #111827;
+        border: 0;
+        border-radius: 0;
+        line-height: 0;
+      }
+      .portfolio-video {
+        display: block;
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+        background: #111827;
+        position: relative;
+        z-index: 1;
+      }
+      .video-placeholder {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.6rem;
+        color: #cbd5e1;
+        background: #111827;
+        font-size: 0.8rem;
+        line-height: 1.4;
+        text-align: center;
+        padding: 1rem;
+      }
+      .video-placeholder span {
+        display: grid;
+        place-items: center;
+        width: 2.5rem;
+        height: 2.5rem;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.14);
+        color: white;
+        font-size: 1rem;
+      }
+      .portfolio-video.is-loaded + .video-placeholder {
+        display: none;
+      }
+      /* Modal */
+      .modal-backdrop {
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.25s ease;
+      }
+      .modal-backdrop.open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .modal-panel {
+        transform: scale(0.95) translateY(12px);
+        transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .modal-backdrop.open .modal-panel {
+        transform: scale(1) translateY(0);
+      }
+    </style>
+  </head>
+  <body class="bg-cream text-ink antialiased">
+    <!-- 1. STICKY CLEAN NAVIGATION BAR -->
+    <header class="sticky top-0 z-50 glass-nav">
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between"
+      >
+        <!-- Friendly Brand Logo -->
+        <a href="#home" class="flex items-center gap-3 group">
+          <svg
+            width="40"
+            height="40"
+            viewBox="0 0 40 40"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            class="transition-transform group-hover:scale-105"
+          >
+            <rect width="40" height="40" rx="12" fill="#4F46E5" />
+            <path
+              d="M13 21.5L18 26.5L28 15.5"
+              stroke="#10B981"
+              stroke-width="3.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <circle cx="13" cy="14" r="3" fill="#FDE68A" />
+          </svg>
+          <span
+            class="font-display text-xl sm:text-2xl font-extrabold tracking-tight text-ink"
+          >
+            CodeBy<span class="text-indigoBrand">GS</span>
+          </span>
+        </a>
+
+        <!-- Desktop Menu -->
+        <nav
+          class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600"
+        >
+          <a
+            href="#what-we-build"
+            class="hover:text-indigoBrand transition-colors"
+            >What We Build</a
+          >
+          <a
+            href="#how-it-works"
+            class="hover:text-indigoBrand transition-colors"
+            >How It Works</a
+          >
+          <a href="#our-work" class="hover:text-indigoBrand transition-colors"
+            >Our Work</a
+          >
+          <a href="#cost-guide" class="hover:text-indigoBrand transition-colors"
+            >Cost Guide</a
+          >
+          <a href="#contact" class="hover:text-indigoBrand transition-colors"
+            >Contact</a
+          >
+        </nav>
+
+        <!-- CTA + Mobile Button -->
+        <div class="flex items-center gap-3">
+          <a
+            href="#contact"
+            class="hidden sm:inline-flex items-center gap-2 bg-indigoBrand hover:bg-indigo-700 text-white font-display font-bold text-sm px-5 py-2.5 rounded-full shadow-lg shadow-indigo-500/25 transition-all hover:-translate-y-0.5"
+          >
+            <span>Let's Talk</span>
+            <svg
+              class="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
+              />
+            </svg>
+          </a>
+          <button
+            id="mobile-menu-btn"
+            aria-label="Open menu"
+            class="md:hidden p-2.5 rounded-xl bg-white border border-slate-200 text-ink shadow-sm"
+          >
+            <svg
+              class="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M4 6h16M4 12h16M4 18h16"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu Drawer -->
+      <div
+        id="mobile-menu"
+        class="md:hidden hidden bg-white border-t border-slate-200 px-4 py-4 shadow-lg"
+      >
+        <div class="flex flex-col gap-2 font-semibold text-slate-700">
+          <a
+            href="#what-we-build"
+            class="mobile-link px-3 py-2.5 rounded-xl hover:bg-indigo-50 hover:text-indigoBrand"
+            >What We Build</a
+          >
+          <a
+            href="#how-it-works"
+            class="mobile-link px-3 py-2.5 rounded-xl hover:bg-indigo-50 hover:text-indigoBrand"
+            >How It Works</a
+          >
+          <a
+            href="#our-work"
+            class="mobile-link px-3 py-2.5 rounded-xl hover:bg-indigo-50 hover:text-indigoBrand"
+            >Our Work</a
+          >
+          <a
+            href="#cost-guide"
+            class="mobile-link px-3 py-2.5 rounded-xl hover:bg-indigo-50 hover:text-indigoBrand"
+            >Cost Guide</a
+          >
+          <a
+            href="#contact"
+            class="mobile-link px-3 py-2.5 rounded-xl hover:bg-indigo-50 hover:text-indigoBrand"
+            >Contact</a
+          >
+          <a
+            href="#contact"
+            class="mobile-link mt-2 text-center bg-indigoBrand text-white py-3 rounded-full font-bold"
+            >Let's Talk</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. VISUAL HERO SECTION -->
+    <section
+      id="home"
+      class="relative overflow-hidden bg-dots pt-10 pb-20 lg:pt-16 lg:pb-28"
+    >
+      <!-- Soft decorative blobs -->
+      <div
+        class="pointer-events-none absolute -top-24 right-0 w-96 h-96 rounded-full bg-indigo-200/40 blur-3xl"
+      ></div>
+      <div
+        class="pointer-events-none absolute bottom-0 -left-24 w-96 h-96 rounded-full bg-emerald-200/40 blur-3xl"
+      ></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <!-- Left Copy -->
+          <div class="lg:col-span-6 text-center lg:text-left">
+            <div
+              class="inline-flex items-center gap-2 bg-white border border-slate-200 shadow-sm px-4 py-2 rounded-full mb-6"
+            >
+              <span
+                class="w-2.5 h-2.5 rounded-full bg-emeraldBrand animate-pulse"
+              ></span>
+              <span class="text-xs sm:text-sm font-semibold text-slate-700"
+                >Friendly Website & App Makers • Founded by GS</span
+              >
+            </div>
+
+            <h1
+              class="font-display text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold leading-[1.12] tracking-tight text-ink"
+            >
+              We turn your business idea into a
+              <span class="relative inline-block text-indigoBrand">
+                website &amp; app
+                <!-- Hand-drawn wavy SVG underline -->
+                <svg
+                  class="wavy-underline absolute -bottom-2 left-0 w-full h-4 overflow-visible"
+                  viewBox="0 0 280 18"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M2 12C45 3 95 16 142 9C188 2 232 14 278 7"
+                    stroke="#10B981"
+                    stroke-width="4.5"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </span>
+              your customers love.
+            </h1>
+
+            <p
+              class="mt-7 text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl mx-auto lg:mx-0"
+            >
+              No confusing tech talk. Just beautiful designs, easy-to-use tools,
+              and more customers finding you online—24 hours a day.
+            </p>
+
+            <!-- Buttons -->
+            <div
+              class="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4"
+            >
+              <a
+                href="#what-we-build"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-indigoBrand hover:bg-indigo-700 text-white font-display font-bold text-base px-7 py-4 rounded-2xl shadow-lift transition-all hover:-translate-y-0.5"
+              >
+                <span>See What We Can Build</span>
+                <svg
+                  class="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M19 9l-7 7-7-7"
+                  />
+                </svg>
+              </a>
+              <a
+                href="#cost-guide"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 text-ink border-2 border-slate-200 font-display font-bold text-base px-7 py-4 rounded-2xl shadow-sm transition-all"
+              >
+                <span>Get a Free Estimate</span>
+              </a>
+            </div>
+
+            <!-- Simple Trust Pills -->
+            <div
+              class="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-sm font-medium text-slate-600"
+            >
+              <span class="flex items-center gap-1.5"
+                ><span class="text-emeraldBrand font-bold">✓</span> Plain
+                English Always</span
+              >
+              <span class="flex items-center gap-1.5"
+                ><span class="text-emeraldBrand font-bold">✓</span> Easy for You
+                to Manage</span
+              >
+              <span class="flex items-center gap-1.5"
+                ><span class="text-emeraldBrand font-bold">✓</span> 100%
+                Friendly Support</span
+              >
+            </div>
+          </div>
+
+          <!-- Right Rich Animated Visual Scene -->
+          <div class="lg:col-span-6 relative">
+            <!-- Hand-drawn doodle arrow -->
+            <svg
+              class="hidden sm:block absolute -left-8 top-10 w-16 h-16 text-amberSoft rotate-12 opacity-85"
+              viewBox="0 0 64 64"
+              fill="none"
+            >
+              <path
+                d="M10 18C28 10 42 22 44 46"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-dasharray="4 4"
+              />
+              <path
+                d="M36 40L44 48L51 39"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+
+            <!-- Main Visual Canvas Card -->
+            <div class="relative mx-auto max-w-lg sm:max-w-xl">
+              <!-- Laptop Mockup -->
+              <div
+                class="bg-white rounded-3xl p-4 sm:p-5 shadow-2xl border border-slate-200/80 animate-float-slow"
+              >
+                <!-- Browser Bar -->
+                <div
+                  class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100"
+                >
+                  <div class="flex gap-1.5">
+                    <span class="w-3 h-3 rounded-full bg-rose-400"></span>
+                    <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                    <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+                  </div>
+                  <div
+                    class="bg-slate-100 rounded-full px-4 py-1 text-[11px] font-semibold text-slate-500"
+                  >
+                    yourbusiness.com
+                  </div>
+                  <span class="text-[11px] font-bold text-emeraldBrand"
+                    >● Live</span
+                  >
+                </div>
+
+                <!-- Store Growth Scene Inside Laptop -->
+                <div class="grid grid-cols-12 gap-4 items-end">
+                  <div
+                    class="col-span-7 bg-indigo-50/70 rounded-2xl p-4 border border-indigo-100"
+                  >
+                    <p class="text-xs font-semibold text-indigoBrand mb-1">
+                      Your Monthly Sales
+                    </p>
+                    <p
+                      class="font-display text-2xl sm:text-3xl font-extrabold text-ink"
+                    >
+                      ₹1,84,500
+                    </p>
+                    <p class="text-xs font-bold text-emeraldBrand mt-0.5">
+                      ▲ 3× more than last month
+                    </p>
+                    <!-- Rising SVG Graph -->
+                    <svg
+                      class="w-full h-24 mt-3"
+                      viewBox="0 0 200 80"
+                      fill="none"
+                    >
+                      <defs>
+                        <linearGradient
+                          id="salesGrad"
+                          x1="0"
+                          y1="0"
+                          x2="0"
+                          y2="80"
+                          gradientUnits="userSpaceOnUse"
+                        >
+                          <stop stop-color="#10B981" stop-opacity="0.35" />
+                          <stop
+                            offset="1"
+                            stop-color="#10B981"
+                            stop-opacity="0"
+                          />
+                        </linearGradient>
+                      </defs>
+                      <path
+                        d="M5 70L45 55L85 60L125 32L160 22L195 8V80H5V70Z"
+                        fill="url(#salesGrad)"
+                      />
+                      <path
+                        d="M5 70L45 55L85 60L125 32L160 22L195 8"
+                        stroke="#10B981"
+                        stroke-width="4"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <circle cx="195" cy="8" r="5" fill="#10B981" />
+                    </svg>
+                  </div>
+
+                  <!-- Mini Shop Illustration -->
+                  <div
+                    class="col-span-5 bg-emerald-50/80 rounded-2xl p-3 border border-emerald-100 text-center"
+                  >
+                    <svg
+                      class="w-full h-24 mx-auto"
+                      viewBox="0 0 120 100"
+                      fill="none"
+                    >
+                      <!-- Storefront Awning -->
+                      <rect
+                        x="20"
+                        y="38"
+                        width="80"
+                        height="52"
+                        rx="6"
+                        fill="#FFFFFF"
+                        stroke="#0F172A"
+                        stroke-width="2.5"
+                      />
+                      <path
+                        d="M14 38L24 20H96L106 38H14Z"
+                        fill="#4F46E5"
+                        stroke="#0F172A"
+                        stroke-width="2.5"
+                        stroke-linejoin="round"
+                      />
+                      <rect
+                        x="34"
+                        y="54"
+                        width="22"
+                        height="36"
+                        rx="4"
+                        fill="#10B981"
+                      />
+                      <circle cx="50" cy="72" r="2.2" fill="#FFFFFF" />
+                      <rect
+                        x="66"
+                        y="54"
+                        width="22"
+                        height="20"
+                        rx="3"
+                        fill="#EEF2FF"
+                        stroke="#0F172A"
+                        stroke-width="2"
+                      />
+                      <!-- Sparkles -->
+                      <path
+                        d="M12 14L14 19L19 21L14 23L12 28L10 23L5 21L10 19L12 14Z"
+                        fill="#F59E0B"
+                      />
+                    </svg>
+                    <p class="text-[11px] font-bold text-ink mt-1">
+                      Open 24/7 Online
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Floating Card: New Order Notification -->
+              <div
+                class="hidden sm:flex items-center gap-3 bg-white rounded-2xl p-3.5 shadow-xl border border-emerald-200 absolute -top-6 -right-4 animate-float-medium z-20"
+              >
+                <div
+                  class="relative w-10 h-10 rounded-xl bg-emerald-100 flex items-center justify-center text-emeraldBrand"
+                >
+                  <span
+                    class="absolute inset-0 rounded-xl bg-emerald-400 animate-pulse-ring"
+                  ></span>
+                  <svg
+                    class="w-5 h-5 relative z-10"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.4"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"
+                    />
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-xs font-extrabold text-ink">New Order! 🎉</p>
+                  <p class="text-[11px] text-slate-500">
+                    Priya ordered ₹1,250 just now
+                  </p>
+                </div>
+              </div>
+
+              <!-- Floating Card: 5-Star Review Bubble -->
+              <div
+                class="bg-white rounded-2xl px-4 py-3 shadow-xl border border-amber-200 absolute -bottom-7 left-2 sm:-left-6 animate-float-delay z-20 flex items-center gap-2.5"
+              >
+                <div class="text-amber-400 text-sm tracking-tight">★★★★★</div>
+                <p class="text-xs font-bold text-ink">“So easy to order!”</p>
+              </div>
+
+              <!-- Floating Card: WhatsApp-style Quick Chat Bubble -->
+              <div
+                class="bg-emeraldBrand text-white rounded-2xl px-4 py-2.5 shadow-xl absolute -bottom-5 right-3 sm:-right-4 animate-float-medium z-20 flex items-center gap-2"
+              >
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M12 2C6.48 2 2 6.03 2 11c0 2.13.82 4.09 2.18 5.63L3 22l5.6-1.47C9.68 20.83 10.82 21 12 21c5.52 0 10-4.03 10-9s-4.48-10-10-10z"
+                  />
+                </svg>
+                <span class="text-xs font-bold">Chat with us!</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. "WHAT WE BUILD FOR YOU" — PLAIN-ENGLISH VISUAL SERVICES -->
+    <section
+      id="what-we-build"
+      class="py-20 lg:py-28 bg-white border-y border-slate-100"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal text-center max-w-3xl mx-auto mb-14">
+          <span
+            class="inline-block px-4 py-1.5 rounded-full bg-indigo-50 text-indigoBrand font-display font-bold text-xs uppercase tracking-wider mb-3"
+            >What We Build For You</span
+          >
+          <h2
+            class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-ink"
+          >
+            Simple tools that bring you more customers
+          </h2>
+          <p class="mt-4 text-slate-600 text-base sm:text-lg">
+            Every website and app we make is designed to be super easy for you
+            to use—and delightful for your customers.
+          </p>
+
+          <!-- Interactive Before vs After Switch -->
+          <div
+            class="mt-7 inline-flex items-center bg-slate-100 p-1.5 rounded-full border border-slate-200"
+          >
+            <button
+              type="button"
+              id="mode-after-btn"
+              class="px-5 py-2 rounded-full text-sm font-bold transition-all bg-indigoBrand text-white shadow-sm"
+            >
+              ✨ With CodeByGS
+            </button>
+            <button
+              type="button"
+              id="mode-before-btn"
+              class="px-5 py-2 rounded-full text-sm font-bold transition-all text-slate-600 hover:text-ink"
+            >
+              😩 Without Us
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 Illustrated Visual Service Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <!-- Card 1: Business Websites -->
+          <div
+            class="reveal group rounded-3xl bg-cream border-2 border-slate-100 hover:border-indigoBrand/40 p-7 sm:p-8 shadow-soft hover:shadow-lift transition-all duration-300 flex flex-col justify-between"
+          >
+            <div>
+              <!-- Custom SVG Illustration: Storefront to Laptop -->
+              <div
+                class="h-48 w-full rounded-2xl bg-indigo-50/70 border border-indigo-100 mb-6 flex items-center justify-center p-4 overflow-hidden"
+              >
+                <svg
+                  class="w-full h-full max-w-[340px] transition-transform duration-500 group-hover:scale-105"
+                  viewBox="0 0 320 160"
+                  fill="none"
+                >
+                  <!-- Laptop Frame -->
+                  <rect
+                    x="75"
+                    y="20"
+                    width="170"
+                    height="106"
+                    rx="12"
+                    fill="#FFFFFF"
+                    stroke="#0F172A"
+                    stroke-width="3"
+                  />
+                  <rect
+                    x="55"
+                    y="126"
+                    width="210"
+                    height="12"
+                    rx="6"
+                    fill="#CBD5E1"
+                    stroke="#0F172A"
+                    stroke-width="2.5"
+                  />
+                  <!-- Website Preview Inside -->
+                  <rect
+                    x="92"
+                    y="36"
+                    width="136"
+                    height="16"
+                    rx="5"
+                    fill="#4F46E5"
+                  />
+                  <rect
+                    x="92"
+                    y="60"
+                    width="62"
+                    height="50"
+                    rx="6"
+                    fill="#EEF2FF"
+                  />
+                  <rect
+                    x="162"
+                    y="60"
+                    width="66"
+                    height="14"
+                    rx="4"
+                    fill="#10B981"
+                  />
+                  <rect
+                    x="162"
+                    y="80"
+                    width="66"
+                    height="8"
+                    rx="4"
+                    fill="#CBD5E1"
+                  />
+                  <rect
+                    x="162"
+                    y="94"
+                    width="46"
+                    height="8"
+                    rx="4"
+                    fill="#CBD5E1"
+                  />
+                  <!-- Happy visitors walking in -->
+                  <circle
+                    cx="38"
+                    cy="84"
+                    r="11"
+                    fill="#FDE68A"
+                    stroke="#0F172A"
+                    stroke-width="2.5"
+                  />
+                  <path
+                    d="M22 126C22 108 54 108 54 126"
+                    fill="#4F46E5"
+                    stroke="#0F172A"
+                    stroke-width="2.5"
+                  />
+                  <circle
+                    cx="282"
+                    cy="88"
+                    r="10"
+                    fill="#A7F3D0"
+                    stroke="#0F172A"
+                    stroke-width="2.5"
+                  />
+                  <path
+                    d="M267 126C267 110 297 110 297 126"
+                    fill="#10B981"
+                    stroke="#0F172A"
+                    stroke-width="2.5"
+                  />
+                  <!-- Arrow doodle -->
+                  <path
+                    d="M52 65C60 58 66 58 72 62"
+                    stroke="#F59E0B"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </div>
+              <div class="flex items-center justify-between gap-3 mb-2">
+                <h3 class="font-display text-2xl font-extrabold text-ink">
+                  Business Websites
+                </h3>
+                <span
+                  class="px-3 py-1 rounded-full bg-indigo-100 text-indigoBrand text-xs font-bold"
+                  >Most Popular</span
+                >
+              </div>
+              <p
+                class="service-copy text-slate-600 leading-relaxed"
+                data-after="Your 24/7 online shop window. Customers find you on Google, browse your photos, trust your brand, and call or WhatsApp you in one tap."
+                data-before="Customers search for your shop online, find nothing, and walk straight to your competitor instead."
+              >
+                Your 24/7 online shop window. Customers find you on Google,
+                browse your photos, trust your brand, and call or WhatsApp you
+                in one tap.
+              </p>
+            </div>
+            <div
+              class="mt-5 pt-4 border-t border-slate-200/70 flex flex-wrap gap-2 text-xs font-semibold text-slate-700"
+            >
+              <span
+                class="px-3 py-1 rounded-full bg-white border border-slate-200"
+                >Looks great on phones</span
+              >
+              <span
+                class="px-3 py-1 rounded-full bg-white border border-slate-200"
+                >Shows up on Google</span
+              >
+            </div>
+          </div>
+
+          <!-- Card 2: Mobile Apps -->
+          <div
+            class="reveal group rounded-3xl bg-cream border-2 border-slate-100 hover:border-emeraldBrand/40 p-7 sm:p-8 shadow-soft hover:shadow-lift transition-all duration-300 flex flex-col justify-between"
+          >
+            <div>
+              <!-- Custom SVG Illustration: Friendly Smartphone with Tap Ripples -->
+              <div
+                class="h-48 w-full rounded-2xl bg-emerald-50/70 border border-emerald-100 mb-6 flex items-center justify-center p-4 overflow-hidden"
+              >
+                <svg
+                  class="w-full h-full max-w-[340px] transition-transform duration-500 group-hover:scale-105"
+                  viewBox="0 0 320 160"
+                  fill="none"
+                >
+                  <!-- Phone Frame -->
+                  <rect
+                    x="115"
+                    y="12"
+                    width="90"
+                    height="136"
+                    rx="18"
+                    fill="#0F172A"
+                  />
+                  <rect
+                    x="122"
+                    y="20"
+                    width="76"
+                    height="120"
+                    rx="12"
+                    fill="#FFFFFF"
+                  />
+                  <!-- App UI -->
+                  <rect
+                    x="130"
+                    y="30"
+                    width="60"
+                    height="24"
+                    rx="6"
+                    fill="#4F46E5"
+                  />
+                  <rect
+                    x="130"
+                    y="62"
+                    width="60"
+                    height="22"
+                    rx="6"
+                    fill="#ECFDF5"
+                    stroke="#10B981"
+                    stroke-width="1.5"
+                  />
+                  <rect
+                    x="130"
+                    y="92"
+                    width="60"
+                    height="22"
+                    rx="6"
+                    fill="#FEF3C7"
+                    stroke="#F59E0B"
+                    stroke-width="1.5"
+                  />
+                  <circle cx="160" cy="126" r="5" fill="#4F46E5" />
+                  <!-- Tap Ripples -->
+                  <circle
+                    cx="222"
+                    cy="72"
+                    r="18"
+                    stroke="#10B981"
+                    stroke-width="2.5"
+                    stroke-dasharray="4 4"
+                  />
+                  <circle
+                    cx="222"
+                    cy="72"
+                    r="8"
+                    fill="#10B981"
+                    fill-opacity="0.3"
+                  />
+                  <!-- Floating heart & star -->
+                  <path
+                    d="M84 52C84 46 76 46 76 52C76 58 84 63 84 63C84 63 92 58 92 52C92 46 84 46 84 52Z"
+                    fill="#F43F5E"
+                  />
+                  <path
+                    d="M244 108L247 115L255 116L249 121L251 129L244 125L237 129L239 121L233 116L241 115L244 108Z"
+                    fill="#F59E0B"
+                  />
+                </svg>
+              </div>
+              <h3 class="font-display text-2xl font-extrabold text-ink mb-2">
+                Mobile Apps
+              </h3>
+              <p
+                class="service-copy text-slate-600 leading-relaxed"
+                data-after="Right in your customers' pockets. Let them book appointments, order food, or track deliveries with a couple of easy taps."
+                data-before="Customers get tired of calling busy phone lines and forget to re-order from your business."
+              >
+                Right in your customers' pockets. Let them book appointments,
+                order food, or track deliveries with a couple of easy taps.
+              </p>
+            </div>
+            <div
+              class="mt-5 pt-4 border-t border-slate-200/70 flex flex-wrap gap-2 text-xs font-semibold text-slate-700"
+            >
+              <span
+                class="px-3 py-1 rounded-full bg-white border border-slate-200"
+                >iPhone &amp; Android</span
+              >
+              <span
+                class="px-3 py-1 rounded-full bg-white border border-slate-200"
+                >Instant notifications</span
+              >
+            </div>
+          </div>
+
+          <!-- Card 3: Online Stores & Billing -->
+          <div
+            class="reveal group rounded-3xl bg-cream border-2 border-slate-100 hover:border-amber-400/50 p-7 sm:p-8 shadow-soft hover:shadow-lift transition-all duration-300 flex flex-col justify-between"
+          >
+            <div>
+              <!-- Custom SVG Illustration: Shopping Bag + Payment Checkmark -->
+              <div
+                class="h-48 w-full rounded-2xl bg-amber-50/70 border border-amber-100 mb-6 flex items-center justify-center p-4 overflow-hidden"
+              >
+                <svg
+                  class="w-full h-full max-w-[340px] transition-transform duration-500 group-hover:scale-105"
+                  viewBox="0 0 320 160"
+                  fill="none"
+                >
+                  <!-- Shopping Bag -->
+                  <path
+                    d="M100 58H180L192 136H88L100 58Z"
+                    fill="#4F46E5"
+                    stroke="#0F172A"
+                    stroke-width="3"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M120 58V44C120 32 160 32 160 44V58"
+                    stroke="#0F172A"
+                    stroke-width="3.5"
+                    stroke-linecap="round"
+                  />
+                  <circle cx="140" cy="96" r="18" fill="#FDE68A" />
+                  <path
+                    d="M132 96L138 102L150 90"
+                    stroke="#0F172A"
+                    stroke-width="3.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <!-- Card / UPI Payment Tile -->
+                  <rect
+                    x="195"
+                    y="42"
+                    width="84"
+                    height="54"
+                    rx="10"
+                    fill="#FFFFFF"
+                    stroke="#0F172A"
+                    stroke-width="2.5"
+                  />
+                  <rect
+                    x="206"
+                    y="55"
+                    width="24"
+                    height="14"
+                    rx="3"
+                    fill="#F59E0B"
+                  />
+                  <rect
+                    x="206"
+                    y="77"
+                    width="50"
+                    height="7"
+                    rx="3"
+                    fill="#CBD5E1"
+                  />
+                  <!-- Green Success Badge -->
+                  <circle
+                    cx="268"
+                    cy="40"
+                    r="16"
+                    fill="#10B981"
+                    stroke="#FFFFFF"
+                    stroke-width="3"
+                  />
+                  <path
+                    d="M261 40L266 45L275 35"
+                    stroke="#FFFFFF"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <!-- Coin -->
+                  <circle
+                    cx="62"
+                    cy="95"
+                    r="16"
+                    fill="#FDE68A"
+                    stroke="#0F172A"
+                    stroke-width="2.5"
+                  />
+                  <text
+                    x="56"
+                    y="101"
+                    fill="#0F172A"
+                    font-weight="800"
+                    font-size="16"
+                  >
+                    ₹
+                  </text>
+                </svg>
+              </div>
+              <h3 class="font-display text-2xl font-extrabold text-ink mb-2">
+                Online Stores &amp; Billing
+              </h3>
+              <p
+                class="service-copy text-slate-600 leading-relaxed"
+                data-after="Sell and get paid easily—even while you sleep. Accept UPI, cards, and Cash on Delivery with automatic receipts sent to your customer."
+                data-before="Manually chasing payments, sending product photos one by one on WhatsApp, and losing track of orders."
+              >
+                Sell and get paid easily—even while you sleep. Accept UPI,
+                cards, and Cash on Delivery with automatic receipts sent to your
+                customer.
+              </p>
+            </div>
+            <div
+              class="mt-5 pt-4 border-t border-slate-200/70 flex flex-wrap gap-2 text-xs font-semibold text-slate-700"
+            >
+              <span
+                class="px-3 py-1 rounded-full bg-white border border-slate-200"
+                >UPI &amp; Card Payments</span
+              >
+              <span
+                class="px-3 py-1 rounded-full bg-white border border-slate-200"
+                >Automatic Bills</span
+              >
+            </div>
+          </div>
+
+          <!-- Card 4: Smart Business Tools -->
+          <div
+            class="reveal group rounded-3xl bg-cream border-2 border-slate-100 hover:border-indigoBrand/40 p-7 sm:p-8 shadow-soft hover:shadow-lift transition-all duration-300 flex flex-col justify-between"
+          >
+            <div>
+              <!-- Custom SVG Illustration: Organized Checklist & Relaxed Clock -->
+              <div
+                class="h-48 w-full rounded-2xl bg-sky-50/70 border border-sky-100 mb-6 flex items-center justify-center p-4 overflow-hidden"
+              >
+                <svg
+                  class="w-full h-full max-w-[340px] transition-transform duration-500 group-hover:scale-105"
+                  viewBox="0 0 320 160"
+                  fill="none"
+                >
+                  <!-- Clipboard -->
+                  <rect
+                    x="85"
+                    y="24"
+                    width="110"
+                    height="118"
+                    rx="12"
+                    fill="#FFFFFF"
+                    stroke="#0F172A"
+                    stroke-width="3"
+                  />
+                  <rect
+                    x="115"
+                    y="14"
+                    width="50"
+                    height="18"
+                    rx="6"
+                    fill="#4F46E5"
+                  />
+                  <!-- Check rows -->
+                  <circle cx="107" cy="54" r="8" fill="#10B981" />
+                  <path
+                    d="M103 54L106 57L111 51"
+                    stroke="#FFFFFF"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                  <rect
+                    x="123"
+                    y="50"
+                    width="54"
+                    height="8"
+                    rx="4"
+                    fill="#CBD5E1"
+                  />
+
+                  <circle cx="107" cy="84" r="8" fill="#10B981" />
+                  <path
+                    d="M103 84L106 87L111 81"
+                    stroke="#FFFFFF"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                  <rect
+                    x="123"
+                    y="80"
+                    width="54"
+                    height="8"
+                    rx="4"
+                    fill="#CBD5E1"
+                  />
+
+                  <circle cx="107" cy="114" r="8" fill="#4F46E5" />
+                  <path
+                    d="M103 114L106 117L111 111"
+                    stroke="#FFFFFF"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                  <rect
+                    x="123"
+                    y="110"
+                    width="42"
+                    height="8"
+                    rx="4"
+                    fill="#CBD5E1"
+                  />
+
+                  <!-- Saved Time Clock -->
+                  <circle
+                    cx="242"
+                    cy="82"
+                    r="32"
+                    fill="#FEF3C7"
+                    stroke="#0F172A"
+                    stroke-width="3"
+                  />
+                  <path
+                    d="M242 62V82L256 90"
+                    stroke="#0F172A"
+                    stroke-width="3.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <text
+                    x="218"
+                    y="136"
+                    fill="#0F172A"
+                    font-weight="700"
+                    font-size="11"
+                  >
+                    Save 3+ hrs/day
+                  </text>
+                </svg>
+              </div>
+              <h3 class="font-display text-2xl font-extrabold text-ink mb-2">
+                Smart Business Tools
+              </h3>
+              <p
+                class="service-copy text-slate-600 leading-relaxed"
+                data-after="Save hours of manual work every day. Keep all your customers, bills, reminders, and stock neatly organized in one simple place."
+                data-before="Drowning in paper notebooks, messy Excel sheets, and forgetting to follow up with interested buyers."
+              >
+                Save hours of manual work every day. Keep all your customers,
+                bills, reminders, and stock neatly organized in one simple
+                place.
+              </p>
+            </div>
+            <div
+              class="mt-5 pt-4 border-t border-slate-200/70 flex flex-wrap gap-2 text-xs font-semibold text-slate-700"
+            >
+              <span
+                class="px-3 py-1 rounded-full bg-white border border-slate-200"
+                >No more paper mess</span
+              >
+              <span
+                class="px-3 py-1 rounded-full bg-white border border-slate-200"
+                >Easy daily reports</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. INTERACTIVE VISUAL "HOW IT WORKS" (4-STEP JOURNEY) -->
+    <section
+      id="how-it-works"
+      class="py-20 lg:py-28 bg-cream relative overflow-hidden"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal text-center max-w-3xl mx-auto mb-16">
+          <span
+            class="inline-block px-4 py-1.5 rounded-full bg-emerald-50 text-emeraldBrand font-display font-bold text-xs uppercase tracking-wider mb-3"
+            >How It Works</span
+          >
+          <h2
+            class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-ink"
+          >
+            Easy as 1 – 2 – 3 – Launch!
+          </h2>
+          <p class="mt-4 text-slate-600 text-base sm:text-lg">
+            You focus on your business. We take care of everything else—step by
+            step, with zero stress.
+          </p>
+        </div>
+
+        <div class="relative">
+          <!-- Animated Dashed Hand-Drawn Connecting Line (Desktop) -->
+          <svg
+            class="hidden lg:block absolute top-16 left-0 w-full h-16 z-0 pointer-events-none"
+            viewBox="0 0 1200 60"
+            fill="none"
+            preserveAspectRatio="none"
+          >
+            <path
+              d="M120 30 Q 300 5, 450 30 T 750 30 T 1080 30"
+              stroke="#4F46E5"
+              stroke-width="3"
+              stroke-dasharray="10 10"
+              stroke-linecap="round"
+              class="animate-dash"
+              opacity="0.45"
+            />
+          </svg>
+
+          <div
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 relative z-10"
+          >
+            <!-- Step 1 -->
+            <div
+              class="reveal bg-white rounded-3xl p-7 border border-slate-200/80 shadow-soft text-center flex flex-col items-center"
+            >
+              <div
+                class="w-20 h-20 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center mb-5 relative"
+              >
+                <span
+                  class="absolute -top-2.5 -left-2.5 w-7 h-7 rounded-full bg-indigoBrand text-white font-display font-bold text-xs flex items-center justify-center shadow"
+                  >1</span
+                >
+                <!-- Notepad & Coffee Cup SVG -->
+                <svg class="w-12 h-12" viewBox="0 0 64 64" fill="none">
+                  <rect
+                    x="12"
+                    y="10"
+                    width="32"
+                    height="42"
+                    rx="5"
+                    fill="#FEF3C7"
+                    stroke="#0F172A"
+                    stroke-width="2.5"
+                  />
+                  <path
+                    d="M19 22H36M19 30H36M19 38H29"
+                    stroke="#0F172A"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                  />
+                  <rect
+                    x="42"
+                    y="34"
+                    width="14"
+                    height="16"
+                    rx="3"
+                    fill="#FFFFFF"
+                    stroke="#0F172A"
+                    stroke-width="2.5"
+                  />
+                  <path
+                    d="M56 38H58C60 38 60 44 58 44H56"
+                    stroke="#0F172A"
+                    stroke-width="2.5"
+                  />
+                </svg>
+              </div>
+              <h3 class="font-display text-xl font-extrabold text-ink mb-2">
+                We Listen &amp; Sketch
+              </h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Chat over coffee or a quick call. Tell us your goal and we draw
+                your idea on paper.
+              </p>
+            </div>
+
+            <!-- Step 2 -->
+            <div
+              class="reveal bg-white rounded-3xl p-7 border border-slate-200/80 shadow-soft text-center flex flex-col items-center"
+            >
+              <div
+                class="w-20 h-20 rounded-2xl bg-indigo-50 border border-indigo-200 flex items-center justify-center mb-5 relative"
+              >
+                <span
+                  class="absolute -top-2.5 -left-2.5 w-7 h-7 rounded-full bg-indigoBrand text-white font-display font-bold text-xs flex items-center justify-center shadow"
+                  >2</span
+                >
+                <!-- Palette & Screen Preview SVG -->
+                <svg class="w-12 h-12" viewBox="0 0 64 64" fill="none">
+                  <rect
+                    x="10"
+                    y="14"
+                    width="44"
+                    height="32"
+                    rx="6"
+                    fill="#EEF2FF"
+                    stroke="#0F172A"
+                    stroke-width="2.5"
+                  />
+                  <rect
+                    x="18"
+                    y="22"
+                    width="14"
+                    height="16"
+                    rx="3"
+                    fill="#4F46E5"
+                  />
+                  <rect
+                    x="36"
+                    y="22"
+                    width="10"
+                    height="7"
+                    rx="2"
+                    fill="#10B981"
+                  />
+                  <rect
+                    x="36"
+                    y="32"
+                    width="10"
+                    height="6"
+                    rx="2"
+                    fill="#F59E0B"
+                  />
+                  <path
+                    d="M24 52H40"
+                    stroke="#0F172A"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </div>
+              <h3 class="font-display text-xl font-extrabold text-ink mb-2">
+                You See the Design
+              </h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Preview how your website or app will look before we build a
+                single page.
+              </p>
+            </div>
+
+            <!-- Step 3 -->
+            <div
+              class="reveal bg-white rounded-3xl p-7 border border-slate-200/80 shadow-soft text-center flex flex-col items-center"
+            >
+              <div
+                class="w-20 h-20 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center mb-5 relative"
+              >
+                <span
+                  class="absolute -top-2.5 -left-2.5 w-7 h-7 rounded-full bg-indigoBrand text-white font-display font-bold text-xs flex items-center justify-center shadow"
+                  >3</span
+                >
+                <!-- Checkmark Shield SVG -->
+                <svg class="w-12 h-12" viewBox="0 0 64 64" fill="none">
+                  <path
+                    d="M32 8L52 16V30C52 43 43 51 32 56C21 51 12 43 12 30V16L32 8Z"
+                    fill="#D1FAE5"
+                    stroke="#0F172A"
+                    stroke-width="2.5"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M23 32L29 38L42 25"
+                    stroke="#10B981"
+                    stroke-width="4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <h3 class="font-display text-xl font-extrabold text-ink mb-2">
+                We Build &amp; Test
+              </h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                We do all the heavy lifting behind the scenes and test
+                everything on phones &amp; laptops.
+              </p>
+            </div>
+
+            <!-- Step 4 -->
+            <div
+              class="reveal bg-white rounded-3xl p-7 border border-slate-200/80 shadow-soft text-center flex flex-col items-center"
+            >
+              <div
+                class="w-20 h-20 rounded-2xl bg-rose-50 border border-rose-200 flex items-center justify-center mb-5 relative"
+              >
+                <span
+                  class="absolute -top-2.5 -left-2.5 w-7 h-7 rounded-full bg-emeraldBrand text-white font-display font-bold text-xs flex items-center justify-center shadow"
+                  >4</span
+                >
+                <!-- Rocket Launch SVG -->
+                <svg
+                  class="w-12 h-12 animate-rocket"
+                  viewBox="0 0 64 64"
+                  fill="none"
+                >
+                  <path
+                    d="M32 8C42 18 44 32 42 44H22C20 32 22 18 32 8Z"
+                    fill="#4F46E5"
+                    stroke="#0F172A"
+                    stroke-width="2.5"
+                  />
+                  <circle
+                    cx="32"
+                    cy="26"
+                    r="5"
+                    fill="#FDE68A"
+                    stroke="#0F172A"
+                    stroke-width="2"
+                  />
+                  <path
+                    d="M22 36L14 44H22M42 36L50 44H42"
+                    fill="#10B981"
+                    stroke="#0F172A"
+                    stroke-width="2.5"
+                    stroke-linejoin="round"
+                  />
+                  <path d="M28 46L32 56L36 46" fill="#F59E0B" />
+                </svg>
+              </div>
+              <h3 class="font-display text-xl font-extrabold text-ink mb-2">
+                Launch &amp; Grow
+              </h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Your business goes live! We show you how to use it and stay by
+                your side whenever you need help.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. INTERACTIVE BEFORE & AFTER TRANSFORMATION SLIDER -->
+    <section class="py-20 bg-white border-y border-slate-100">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal text-center max-w-2xl mx-auto mb-10">
+          <span
+            class="inline-block px-4 py-1.5 rounded-full bg-indigo-50 text-indigoBrand font-display font-bold text-xs uppercase tracking-wider mb-3"
+            >See The Difference</span
+          >
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-ink">
+            Drag to see the transformation
+          </h2>
+          <p class="mt-2 text-slate-600 text-sm sm:text-base">
+            Slide the handle left and right to compare old manual work vs. your
+            new online setup.
+          </p>
+        </div>
+
+        <div
+          id="ba-slider"
+          class="reveal ba-container h-[340px] sm:h-[380px] rounded-3xl overflow-hidden shadow-2xl border-4 border-white"
+        >
+          <!-- BEFORE Layer (Full background) -->
+          <div
+            class="absolute inset-0 bg-slate-100 p-8 sm:p-12 flex flex-col justify-center"
+          >
+            <div class="max-w-sm">
+              <span
+                class="inline-block px-3 py-1 rounded-full bg-rose-100 text-rose-700 font-bold text-xs uppercase tracking-wider mb-3"
+                >😩 Before CodeByGS</span
+              >
+              <h3
+                class="font-display text-2xl sm:text-3xl font-extrabold text-slate-800 mb-4"
+              >
+                Messy &amp; Slow
+              </h3>
+              <ul
+                class="space-y-3 text-sm sm:text-base text-slate-600 font-medium"
+              >
+                <li class="flex items-center gap-2.5">
+                  <span class="text-rose-500 font-bold">✕</span> Paper registers
+                  &amp; lost notes
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="text-rose-500 font-bold">✕</span> Missed customer
+                  phone calls
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="text-rose-500 font-bold">✕</span> Hard to share
+                  your full catalog
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="text-rose-500 font-bold">✕</span> Shop closes at
+                  9 PM = zero sales
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- AFTER Layer (Clipped overlay) -->
+          <div
+            id="ba-after-layer"
+            class="ba-after absolute inset-0 bg-gradient-to-br from-indigoBrand via-indigo-600 to-emerald-600 p-8 sm:p-12 flex flex-col justify-center items-end text-right text-white"
+          >
+            <div class="max-w-sm">
+              <span
+                class="inline-block px-3 py-1 rounded-full bg-white/20 text-white font-bold text-xs uppercase tracking-wider mb-3"
+                >✨ After CodeByGS</span
+              >
+              <h3 class="font-display text-2xl sm:text-3xl font-extrabold mb-4">
+                Clean &amp; Growing
+              </h3>
+              <ul
+                class="space-y-3 text-sm sm:text-base text-indigo-50 font-medium"
+              >
+                <li class="flex items-center justify-end gap-2.5">
+                  <span>Instant WhatsApp orders 24/7</span
+                  ><span class="text-emerald-300 font-bold">✓</span>
+                </li>
+                <li class="flex items-center justify-end gap-2.5">
+                  <span>Clean online catalog &amp; photos</span
+                  ><span class="text-emerald-300 font-bold">✓</span>
+                </li>
+                <li class="flex items-center justify-end gap-2.5">
+                  <span>Customers book in 10 seconds</span
+                  ><span class="text-emerald-300 font-bold">✓</span>
+                </li>
+                <li class="flex items-center justify-end gap-2.5">
+                  <span>Automatic bills &amp; reminders</span
+                  ><span class="text-emerald-300 font-bold">✓</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Draggable Handle -->
+          <div id="ba-handle" class="ba-handle">
+            <div class="ba-knob">
+              <svg
+                class="w-5 h-5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M8 9l-3 3 3 3m8-6l3 3-3 3"
+                />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. VISUAL PORTFOLIO / REAL-WORLD EXAMPLES -->
+    <section id="our-work" class="py-20 lg:py-28 bg-cream">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div
+          class="reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12"
+        >
+          <div>
+            <span
+              class="inline-block px-4 py-1.5 rounded-full bg-indigo-50 text-indigoBrand font-display font-bold text-xs uppercase tracking-wider mb-3"
+              >Our Work</span
+            >
+            <h2
+              class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-ink"
+            >
+              Real Examples You Can Picture
+            </h2>
+          </div>
+
+          <!-- Filter Tabs -->
+          <div
+            class="flex flex-wrap gap-2 bg-white p-1.5 rounded-2xl border border-slate-200 shadow-sm w-fit"
+          >
+            <button
+              type="button"
+              data-filter="all"
+              class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigoBrand text-white transition-all"
+            >
+              All Projects
+            </button>
+            <button
+              type="button"
+              data-filter="retail"
+              class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-ink transition-all"
+            >
+              Retail &amp; E-commerce
+            </button>
+            <button
+              type="button"
+              data-filter="food"
+              class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-ink transition-all"
+            >
+              Food &amp; Hospitality
+            </button>
+            <button
+              type="button"
+              data-filter="creative"
+              class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-ink transition-all"
+            >
+              Creative &amp; Services
+            </button>
+            <button
+              type="button"
+              data-filter="property"
+              class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-ink transition-all"
+            >
+              Property &amp; Experiences
+            </button>
+          </div>
+        </div>
+
+        <!-- Portfolio Cards Grid -->
+        <div
+          id="portfolio-grid"
+          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"
+        ></div>
+      </div>
+    </section>
+
+    <!-- 7. FRIENDLY VISUAL COST GUIDE -->
+    <section
+      id="cost-guide"
+      class="py-20 lg:py-28 bg-white border-y border-slate-100"
+    >
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal text-center max-w-2xl mx-auto mb-12">
+          <span
+            class="inline-block px-4 py-1.5 rounded-full bg-emerald-50 text-emeraldBrand font-display font-bold text-xs uppercase tracking-wider mb-3"
+            >Friendly Cost Guide</span
+          >
+          <h2
+            class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-ink"
+          >
+            How much will it cost?
+          </h2>
+          <p class="mt-3 text-slate-600 text-base">
+            Tap the options below to see a clear, honest estimate—no surprises,
+            no hidden fees.
+          </p>
+        </div>
+
+        <div
+          class="reveal bg-cream rounded-3xl p-6 sm:p-10 border border-slate-200/80 shadow-soft"
+        >
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- Visual Options -->
+            <div class="lg:col-span-7 space-y-7">
+              <!-- Q1 -->
+              <div>
+                <h3 class="font-display text-base font-extrabold text-ink mb-3">
+                  1. What do you need?
+                </h3>
+                <div class="grid grid-cols-2 gap-3">
+                  <button
+                    type="button"
+                    data-label="A Simple Website"
+                    data-price="18000"
+                    data-weeks="2"
+                    class="est-type active text-left p-4 rounded-2xl border-2 border-indigoBrand bg-indigo-50/70 transition-all"
+                  >
+                    <span class="text-2xl block mb-1">🌐</span>
+                    <span class="font-display font-bold text-sm text-ink block"
+                      >A Simple Website</span
+                    >
+                    <span class="text-xs text-slate-500"
+                      >Show your business online</span
+                    >
+                  </button>
+                  <button
+                    type="button"
+                    data-label="An Online Store"
+                    data-price="32000"
+                    data-weeks="3"
+                    class="est-type text-left p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-slate-300 transition-all"
+                  >
+                    <span class="text-2xl block mb-1">🛍️</span>
+                    <span class="font-display font-bold text-sm text-ink block"
+                      >An Online Store</span
+                    >
+                    <span class="text-xs text-slate-500"
+                      >Sell products &amp; take payments</span
+                    >
+                  </button>
+                  <button
+                    type="button"
+                    data-label="A Mobile App"
+                    data-price="45000"
+                    data-weeks="4"
+                    class="est-type text-left p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-slate-300 transition-all"
+                  >
+                    <span class="text-2xl block mb-1">📱</span>
+                    <span class="font-display font-bold text-sm text-ink block"
+                      >A Mobile App</span
+                    >
+                    <span class="text-xs text-slate-500"
+                      >On iPhone &amp; Android</span
+                    >
+                  </button>
+                  <button
+                    type="button"
+                    data-label="Both Website & App"
+                    data-price="68000"
+                    data-weeks="6"
+                    class="est-type text-left p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-slate-300 transition-all"
+                  >
+                    <span class="text-2xl block mb-1">🚀</span>
+                    <span class="font-display font-bold text-sm text-ink block"
+                      >Both Website &amp; App</span
+                    >
+                    <span class="text-xs text-slate-500"
+                      >Complete digital setup</span
+                    >
+                  </button>
+                </div>
+              </div>
+
+              <!-- Q2 -->
+              <div>
+                <h3 class="font-display text-base font-extrabold text-ink mb-3">
+                  2. How big is it?
+                </h3>
+                <div class="grid grid-cols-3 gap-3">
+                  <button
+                    type="button"
+                    data-label="Small Starter"
+                    data-mult="1"
+                    data-extra-weeks="0"
+                    class="est-size active p-3 rounded-2xl border-2 border-indigoBrand bg-indigo-50/70 text-center transition-all"
+                  >
+                    <span
+                      class="font-display font-bold text-xs sm:text-sm text-ink block"
+                      >Small Starter</span
+                    >
+                  </button>
+                  <button
+                    type="button"
+                    data-label="Growing Business"
+                    data-mult="1.45"
+                    data-extra-weeks="2"
+                    class="est-size p-3 rounded-2xl border-2 border-slate-200 bg-white hover:border-slate-300 text-center transition-all"
+                  >
+                    <span
+                      class="font-display font-bold text-xs sm:text-sm text-ink block"
+                      >Growing Business</span
+                    >
+                  </button>
+                  <button
+                    type="button"
+                    data-label="Full Custom Brand"
+                    data-mult="2"
+                    data-extra-weeks="4"
+                    class="est-size p-3 rounded-2xl border-2 border-slate-200 bg-white hover:border-slate-300 text-center transition-all"
+                  >
+                    <span
+                      class="font-display font-bold text-xs sm:text-sm text-ink block"
+                      >Full Custom Brand</span
+                    >
+                  </button>
+                </div>
+              </div>
+
+              <!-- Q3 -->
+              <div>
+                <h3 class="font-display text-base font-extrabold text-ink mb-3">
+                  3. Any helpful extras?
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <label class="cursor-pointer">
+                    <input
+                      type="checkbox"
+                      class="est-extra peer sr-only"
+                      data-label="Online Payments"
+                      data-price="6000"
+                    />
+                    <div
+                      class="p-3.5 rounded-2xl border-2 border-slate-200 bg-white peer-checked:border-emeraldBrand peer-checked:bg-emerald-50 flex items-center justify-between text-sm font-semibold text-ink transition-all"
+                    >
+                      <span>💳 Online Payments</span>
+                      <span class="text-xs text-slate-500">+₹6k</span>
+                    </div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input
+                      type="checkbox"
+                      class="est-extra peer sr-only"
+                      data-label="WhatsApp Chat Button"
+                      data-price="2000"
+                    />
+                    <div
+                      class="p-3.5 rounded-2xl border-2 border-slate-200 bg-white peer-checked:border-emeraldBrand peer-checked:bg-emerald-50 flex items-center justify-between text-sm font-semibold text-ink transition-all"
+                    >
+                      <span>💬 WhatsApp Chat</span>
+                      <span class="text-xs text-slate-500">+₹2k</span>
+                    </div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input
+                      type="checkbox"
+                      class="est-extra peer sr-only"
+                      data-label="Booking Calendar"
+                      data-price="5000"
+                    />
+                    <div
+                      class="p-3.5 rounded-2xl border-2 border-slate-200 bg-white peer-checked:border-emeraldBrand peer-checked:bg-emerald-50 flex items-center justify-between text-sm font-semibold text-ink transition-all"
+                    >
+                      <span>📅 Booking Calendar</span>
+                      <span class="text-xs text-slate-500">+₹5k</span>
+                    </div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input
+                      type="checkbox"
+                      class="est-extra peer sr-only"
+                      data-label="Google Search Visibility"
+                      data-price="4000"
+                    />
+                    <div
+                      class="p-3.5 rounded-2xl border-2 border-slate-200 bg-white peer-checked:border-emeraldBrand peer-checked:bg-emerald-50 flex items-center justify-between text-sm font-semibold text-ink transition-all"
+                    >
+                      <span>🔍 Google Visibility</span>
+                      <span class="text-xs text-slate-500">+₹4k</span>
+                    </div>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Friendly Summary Card -->
+            <div
+              class="lg:col-span-5 bg-white rounded-3xl p-7 border-2 border-indigoBrand/20 shadow-lift"
+            >
+              <p
+                class="text-xs font-extrabold uppercase tracking-wider text-indigoBrand"
+              >
+                Your Friendly Estimate
+              </p>
+              <div
+                class="mt-2 font-display text-4xl font-extrabold text-ink"
+                id="est-price"
+              >
+                ₹18,000 – ₹22,000
+              </div>
+              <p class="text-xs text-slate-500 mt-1">
+                Simple milestone payments • No hidden charges
+              </p>
+
+              <div
+                class="mt-6 pt-5 border-t border-slate-100 space-y-3 text-sm"
+              >
+                <div class="flex justify-between">
+                  <span class="text-slate-500">Ready in about</span>
+                  <span class="font-display font-bold text-ink" id="est-time"
+                    >2 – 3 Weeks</span
+                  >
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-slate-500">Training to use it</span>
+                  <span class="font-display font-bold text-emeraldBrand"
+                    >Included Free ✓</span
+                  >
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-slate-500">After-launch support</span>
+                  <span class="font-display font-bold text-emeraldBrand"
+                    >30 Days Free ✓</span
+                  >
+                </div>
+              </div>
+
+              <button
+                type="button"
+                id="send-estimate-btn"
+                class="mt-7 w-full bg-indigoBrand hover:bg-indigo-700 text-white font-display font-bold text-sm py-4 rounded-2xl shadow-lg shadow-indigo-500/25 transition-all hover:-translate-y-0.5"
+              >
+                Send This Idea to GS →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. HAPPY BUSINESS OWNERS (TESTIMONIALS) -->
+    <section class="py-20 lg:py-24 bg-cream">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal text-center max-w-2xl mx-auto mb-14">
+          <span
+            class="inline-block px-4 py-1.5 rounded-full bg-amber-50 text-amber-700 font-display font-bold text-xs uppercase tracking-wider mb-3"
+            >Happy Business Owners</span
+          >
+          <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-ink">
+            Words from real clients
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Review 1 -->
+          <div
+            class="reveal bg-white rounded-3xl p-6 border border-slate-200/80 shadow-soft flex flex-col justify-between"
+          >
+            <div>
+              <div class="text-amber-400 text-sm mb-3">★★★★★</div>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                “I know nothing about computers. GS explained everything simply
+                and built my cake shop website. Now I get orders every morning
+                on WhatsApp!”
+              </p>
+            </div>
+            <div
+              class="mt-5 pt-4 border-t border-slate-100 flex items-center gap-3"
+            >
+              <svg
+                class="w-11 h-11 rounded-full bg-rose-100 shrink-0"
+                viewBox="0 0 44 44"
+                fill="none"
+              >
+                <circle cx="22" cy="18" r="8" fill="#FDBA74" />
+                <path d="M9 38C9 29 35 29 35 38" fill="#F43F5E" />
+              </svg>
+              <div>
+                <p class="font-display font-bold text-sm text-ink">
+                  Meena Nair
+                </p>
+                <p class="text-xs text-slate-500">SweetCrumb Bakery</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Review 2 -->
+          <div
+            class="reveal bg-white rounded-3xl p-6 border border-slate-200/80 shadow-soft flex flex-col justify-between"
+          >
+            <div>
+              <div class="text-amber-400 text-sm mb-3">★★★★★</div>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                “Customers used to ask for saree photos one by one. With our new
+                online store, they browse everything themselves and pay easily.”
+              </p>
+            </div>
+            <div
+              class="mt-5 pt-4 border-t border-slate-100 flex items-center gap-3"
+            >
+              <svg
+                class="w-11 h-11 rounded-full bg-indigo-100 shrink-0"
+                viewBox="0 0 44 44"
+                fill="none"
+              >
+                <circle cx="22" cy="18" r="8" fill="#FDBA74" />
+                <path d="M9 38C9 29 35 29 35 38" fill="#4F46E5" />
+              </svg>
+              <div>
+                <p class="font-display font-bold text-sm text-ink">
+                  Karthik Raja
+                </p>
+                <p class="text-xs text-slate-500">Kaveri Silk House</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Review 3 -->
+          <div
+            class="reveal bg-white rounded-3xl p-6 border border-slate-200/80 shadow-soft flex flex-col justify-between"
+          >
+            <div>
+              <div class="text-amber-400 text-sm mb-3">★★★★★</div>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                “Patients now book dental appointments in 10 seconds straight
+                from Google. Our reception phone is finally peaceful!”
+              </p>
+            </div>
+            <div
+              class="mt-5 pt-4 border-t border-slate-100 flex items-center gap-3"
+            >
+              <svg
+                class="w-11 h-11 rounded-full bg-emerald-100 shrink-0"
+                viewBox="0 0 44 44"
+                fill="none"
+              >
+                <circle cx="22" cy="18" r="8" fill="#FDE68A" />
+                <path d="M9 38C9 29 35 29 35 38" fill="#10B981" />
+              </svg>
+              <div>
+                <p class="font-display font-bold text-sm text-ink">
+                  Dr. Anitha Rao
+                </p>
+                <p class="text-xs text-slate-500">SmileCare Dental Clinic</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Review 4 -->
+          <div
+            class="reveal bg-white rounded-3xl p-6 border border-slate-200/80 shadow-soft flex flex-col justify-between"
+          >
+            <div>
+              <div class="text-amber-400 text-sm mb-3">★★★★★</div>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                “Our gym members love the new phone app for checking class
+                timings and renewing fees. Super friendly team to work with.”
+              </p>
+            </div>
+            <div
+              class="mt-5 pt-4 border-t border-slate-100 flex items-center gap-3"
+            >
+              <svg
+                class="w-11 h-11 rounded-full bg-amber-100 shrink-0"
+                viewBox="0 0 44 44"
+                fill="none"
+              >
+                <circle cx="22" cy="18" r="8" fill="#FDBA74" />
+                <path d="M9 38C9 29 35 29 35 38" fill="#F59E0B" />
+              </svg>
+              <div>
+                <p class="font-display font-bold text-sm text-ink">
+                  Vikram Sethi
+                </p>
+                <p class="text-xs text-slate-500">ActiveLife Fitness Studio</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. SIMPLE "SAY HELLO" CONTACT SECTION & FOOTER -->
+    <section
+      id="contact"
+      class="py-20 lg:py-28 bg-white border-t border-slate-100"
+    >
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <!-- Left Friendly Message -->
+          <div class="lg:col-span-5 reveal">
+            <span
+              class="inline-block px-4 py-1.5 rounded-full bg-indigo-50 text-indigoBrand font-display font-bold text-xs uppercase tracking-wider mb-3"
+              >Say Hello</span
+            >
+            <h2
+              class="font-display text-3xl sm:text-5xl font-extrabold text-ink leading-tight"
+            >
+              Have an idea? Let's chat.
+            </h2>
+            <p class="mt-4 text-slate-600 text-base leading-relaxed">
+              Just tell us in your own words—no technical details needed. We'll
+              reply friendly and quickly with simple next steps.
+            </p>
+
+            <!-- Quick Chat Cards -->
+            <div class="mt-8 space-y-4">
+              <a
+                href="mailto:hello@codebygs.com"
+                class="flex items-center gap-4 p-4 rounded-2xl bg-cream border border-slate-200 hover:border-indigoBrand transition-colors"
+              >
+                <div
+                  class="w-12 h-12 rounded-xl bg-indigo-100 text-indigoBrand flex items-center justify-center shrink-0"
+                >
+                  <svg
+                    class="w-6 h-6"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                    />
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-xs font-bold uppercase text-slate-400">
+                    Email GS Directly
+                  </p>
+                  <p class="font-display font-bold text-ink">
+                    hello@codebygs.com
+                  </p>
+                </div>
+              </a>
+
+              <button
+                type="button"
+                id="quick-whatsapp-btn"
+                class="w-full text-left flex items-center gap-4 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 hover:border-emeraldBrand transition-colors"
+              >
+                <div
+                  class="w-12 h-12 rounded-xl bg-emeraldBrand text-white flex items-center justify-center shrink-0"
+                >
+                  <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                      d="M12 2C6.48 2 2 6.03 2 11c0 2.13.82 4.09 2.18 5.63L3 22l5.6-1.47C9.68 20.83 10.82 21 12 21c5.52 0 10-4.03 10-9s-4.48-10-10-10z"
+                    />
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-xs font-bold uppercase text-emerald-700">
+                    Quick WhatsApp Message
+                  </p>
+                  <p class="font-display font-bold text-ink">
+                    Usually replies in 15 mins
+                  </p>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Simple Form -->
+          <div class="lg:col-span-7 reveal">
+            <form
+              id="contact-form"
+              class="bg-cream rounded-3xl p-7 sm:p-10 border border-slate-200/80 shadow-soft space-y-5"
+            >
+              <div>
+                <label
+                  for="client-name"
+                  class="block text-sm font-bold text-ink mb-2"
+                  >Your Name</label
+                >
+                <input
+                  id="client-name"
+                  type="text"
+                  required
+                  placeholder="e.g., Ramesh Kumar"
+                  class="w-full px-4 py-3.5 rounded-2xl bg-white border border-slate-200 text-ink placeholder-slate-400 focus:outline-none focus:border-indigoBrand focus:ring-2 focus:ring-indigo-100"
+                />
+              </div>
+
+              <div>
+                <label
+                  for="client-phone"
+                  class="block text-sm font-bold text-ink mb-2"
+                  >Phone / WhatsApp Number</label
+                >
+                <input
+                  id="client-phone"
+                  type="tel"
+                  required
+                  placeholder="e.g., +91 98765 43210"
+                  class="w-full px-4 py-3.5 rounded-2xl bg-white border border-slate-200 text-ink placeholder-slate-400 focus:outline-none focus:border-indigoBrand focus:ring-2 focus:ring-indigo-100"
+                />
+              </div>
+
+              <div>
+                <label
+                  for="client-note"
+                  class="block text-sm font-bold text-ink mb-2"
+                  >Tell us briefly what you need</label
+                >
+                <textarea
+                  id="client-note"
+                  rows="4"
+                  required
+                  placeholder="Example: I run a bakery and want customers to see my cakes and order easily online..."
+                  class="w-full px-4 py-3.5 rounded-2xl bg-white border border-slate-200 text-ink placeholder-slate-400 focus:outline-none focus:border-indigoBrand focus:ring-2 focus:ring-indigo-100 resize-none"
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                class="w-full bg-indigoBrand hover:bg-indigo-700 text-white font-display font-bold text-base py-4 rounded-2xl shadow-lg shadow-indigo-500/25 transition-all hover:-translate-y-0.5"
+              >
+                Send Friendly Message ✨
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Minimal Clean Footer -->
+    <footer class="bg-cream border-t border-slate-200/80 py-10">
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4"
+      >
+        <div class="flex items-center gap-2.5">
+          <svg width="28" height="28" viewBox="0 0 40 40" fill="none">
+            <rect width="40" height="40" rx="10" fill="#4F46E5" />
+            <path
+              d="M13 21.5L18 26.5L28 15.5"
+              stroke="#10B981"
+              stroke-width="4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <span class="font-display font-extrabold text-ink"
+            >CodeBy<span class="text-indigoBrand">GS</span></span
+          >
+        </div>
+        <p class="text-sm text-slate-500">
+          Making websites &amp; apps simple for everyday business owners. © 2026
+          CodeByGS.
+        </p>
+      </div>
+    </footer>
+
+    <!-- PLAIN-ENGLISH STORY MODAL -->
+    <div
+      id="story-modal"
+      class="modal-backdrop fixed inset-0 z-[100] bg-ink/50 backdrop-blur-sm flex items-center justify-center p-4"
+    >
+      <div
+        class="modal-panel bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl border border-slate-100 relative max-h-[90vh] overflow-y-auto"
+      >
+        <button
+          id="close-modal"
+          aria-label="Close"
+          class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold"
+        >
+          ✕
+        </button>
+        <div id="modal-content"></div>
+      </div>
+    </div>
+
+    <!-- FRIENDLY TOAST NOTIFICATION -->
+    <div
+      id="toast"
+      class="fixed bottom-6 right-6 z-[110] bg-ink text-white px-5 py-4 rounded-2xl shadow-2xl flex items-center gap-3 max-w-sm"
+    >
+      <span
+        class="w-7 h-7 rounded-full bg-emeraldBrand text-white flex items-center justify-center font-bold text-sm shrink-0"
+        >✓</span
+      >
+      <p id="toast-msg" class="text-sm font-semibold">Message sent!</p>
+    </div>
+
+    <!-- VANILLA JAVASCRIPT -->
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        /* 1. Mobile Menu */
+        const mobileBtn = document.getElementById("mobile-menu-btn");
+        const mobileMenu = document.getElementById("mobile-menu");
+        mobileBtn.addEventListener("click", () =>
+          mobileMenu.classList.toggle("hidden"),
+        );
+        document.querySelectorAll(".mobile-link").forEach((link) => {
+          link.addEventListener("click", () =>
+            mobileMenu.classList.add("hidden"),
+          );
+        });
+
+        /* 2. Scroll Reveal Animations */
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.1 },
+        );
+        document
+          .querySelectorAll(".reveal")
+          .forEach((el) => observer.observe(el));
+
+        /* 3. Toast Helper */
+        const toast = document.getElementById("toast");
+        const toastMsg = document.getElementById("toast-msg");
+        let toastTimer;
+        function showToast(msg) {
+          toastMsg.textContent = msg;
+          toast.classList.add("show");
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => toast.classList.remove("show"), 4000);
+        }
+
+        /* 4. Services "With CodeByGS" vs "Without Us" Toggle */
+        const afterBtn = document.getElementById("mode-after-btn");
+        const beforeBtn = document.getElementById("mode-before-btn");
+        const serviceCopies = document.querySelectorAll(".service-copy");
+
+        afterBtn.addEventListener("click", () => {
+          afterBtn.className =
+            "px-5 py-2 rounded-full text-sm font-bold transition-all bg-indigoBrand text-white shadow-sm";
+          beforeBtn.className =
+            "px-5 py-2 rounded-full text-sm font-bold transition-all text-slate-600 hover:text-ink";
+          serviceCopies.forEach((p) => {
+            p.textContent = p.dataset.after;
+          });
+        });
+
+        beforeBtn.addEventListener("click", () => {
+          beforeBtn.className =
+            "px-5 py-2 rounded-full text-sm font-bold transition-all bg-rose-500 text-white shadow-sm";
+          afterBtn.className =
+            "px-5 py-2 rounded-full text-sm font-bold transition-all text-slate-600 hover:text-ink";
+          serviceCopies.forEach((p) => {
+            p.textContent = p.dataset.before;
+          });
+        });
+
+        /* 5. Interactive Before/After Draggable Slider */
+        const baSlider = document.getElementById("ba-slider");
+        const baAfter = document.getElementById("ba-after-layer");
+        const baHandle = document.getElementById("ba-handle");
+        let isDragging = false;
+
+        function setSliderPos(clientX) {
+          const rect = baSlider.getBoundingClientRect();
+          let percent = ((clientX - rect.left) / rect.width) * 100;
+          percent = Math.max(5, Math.min(95, percent));
+          baAfter.style.clipPath = `inset(0 0 0 ${percent}%)`;
+          baHandle.style.left = `${percent}%`;
+        }
+
+        baHandle.addEventListener("mousedown", () => {
+          isDragging = true;
+        });
+        window.addEventListener("mouseup", () => {
+          isDragging = false;
+        });
+        window.addEventListener("mousemove", (e) => {
+          if (isDragging) setSliderPos(e.clientX);
+        });
+
+        baHandle.addEventListener(
+          "touchstart",
+          () => {
+            isDragging = true;
+          },
+          { passive: true },
+        );
+        window.addEventListener("touchend", () => {
+          isDragging = false;
+        });
+        window.addEventListener(
+          "touchmove",
+          (e) => {
+            if (isDragging && e.touches[0]) setSliderPos(e.touches[0].clientX);
+          },
+          { passive: true },
+        );
+
+        /* 6. Visual Portfolio Data, Filtering & Story Modal
+         Video files are stored in My_Work_In_Videos/.
+         Each videoSrc below is prefilled to match the supplied folder filenames. */
+        const examples = [
+          {
+            id: 1,
+            videoSrc: "My_Work_In_Videos/3dcha-720.mp4",
+            title: "Mainframe Creative Studio",
+            category: "creative",
+            badge: "Creative Studio Website",
+            bg: "bg-rose-50",
+            accent: "#F43F5E",
+            summary: "A bold studio website introducing its creative services, work, and ideas with a memorable character-led design.",
+            problem: "A creative studio needs a distinctive online presence that quickly communicates its personality and range of services.",
+            built: "A vivid, character-led homepage with clear introductions to the studio, its services, and a simple way to get in touch.",
+            result: "A memorable digital storefront that gives visitors a clear first impression of the studio and its work.",
+          },
+          {
+            id: 2,
+            videoSrc: "My_Work_In_Videos/alpine-tower-ride.mp4",
+            title: "Halden Peaks Residences",
+            category: "property",
+            badge: "Luxury Property Showcase",
+            bg: "bg-indigo-50",
+            accent: "#4F46E5",
+            summary: "A premium mountain residence website showcasing its setting, architecture, amenities, and booking options.",
+            problem: "Visitors need to understand the property's location, views, and premium features before planning a stay or visit.",
+            built: "A cinematic property website with striking mountain imagery, residence details, gallery navigation, and clear viewing and booking actions.",
+            result: "A polished online showcase that helps prospective guests explore the property and enquire with confidence.",
+          },
+          {
+            id: 3,
+            videoSrc: "My_Work_In_Videos/bakery-tour.mp4",
+            title: "Maison Levain Bakery",
+            category: "food",
+            badge: "Book a Table Easily",
+            bg: "bg-emerald-50",
+            accent: "#10B981",
+            summary: "An elegant bakery and café website featuring its interior, menu, and a simple table-booking experience.",
+            problem: "Guests want to preview the café atmosphere, explore the menu, and choose a suitable time before visiting.",
+            built: "A warm, photo-rich website with a prominent window-seat experience, menu highlights, and straightforward reservation options.",
+            result: "A welcoming online experience that makes it easier for guests to discover the café and plan a visit.",
+          },
+          {
+            id: 4,
+            videoSrc: "My_Work_In_Videos/burger-stack.mp4",
+            title: "Ember & Bun Burger House",
+            category: "food",
+            badge: "Quick Online Takeaway",
+            bg: "bg-amber-50",
+            accent: "#F59E0B",
+            summary: "A bold burger restaurant website showcasing its menu, signature burgers, and easy takeaway ordering.",
+            problem: "Hungry customers need to browse the menu and place an order quickly without waiting in a queue.",
+            built: "A dark, food-focused website with appetising burger photography, clear menu navigation, and a direct order action.",
+            result: "A simple path from discovering the signature burgers to placing a takeaway order.",
+          },
+          {
+            id: 5,
+            videoSrc: "My_Work_In_Videos/deepfrost-hero-720.mp4",
+            title: "Ravenstone Lakeside Retreat",
+            category: "property",
+            badge: "Stay & Explore",
+            bg: "bg-sky-50",
+            accent: "#0EA5E9",
+            summary: "A visual website for a contemporary lakeside retreat, highlighting its architecture, surroundings, and guest experience.",
+            problem: "Potential guests need to picture the stay and understand what makes the retreat and its location special.",
+            built: "A spacious, image-led property showcase with immersive views, architectural photography, and clear paths to enquire or book.",
+            result: "A calm, premium digital introduction that lets the retreat's setting and design speak for themselves.",
+          },
+          {
+            id: 6,
+            videoSrc: "My_Work_In_Videos/folio-room-library-720.mp4",
+            title: "Folio Room Bookshop",
+            category: "retail",
+            badge: "Discover Your Next Read",
+            bg: "bg-violet-50",
+            accent: "#7C3AED",
+            summary: "An editorial online bookstore bringing together distinctive titles, collections, and reading inspiration.",
+            problem: "Readers need an engaging way to discover books and browse curated collections beyond a physical store.",
+            built: "A playful digital bookshelf with featured titles, colourful book covers, collection browsing, and a clear shopping journey.",
+            result: "A distinctive online bookshop experience that makes browsing and discovering new reads enjoyable.",
+          },
+          {
+            id: 7,
+            videoSrc: "My_Work_In_Videos/lilac-arbor.mp4",
+            title: "Lilac Arbor Garden & Events",
+            category: "property",
+            badge: "Events & Experiences",
+            bg: "bg-slate-100",
+            accent: "#4F46E5",
+            summary: "An atmospheric garden and events website showcasing its outdoor setting, experiences, and event bookings.",
+            problem: "Guests need an inviting way to explore the venue, understand its atmosphere, and find event information.",
+            built: "A dark, immersive homepage with glowing event visuals, concise venue details, and clear paths to explore experiences and book a visit.",
+            result: "A memorable venue showcase that helps visitors imagine an event and take the next step.",
+          },
+          {
+            id: 8,
+            videoSrc: "My_Work_In_Videos/living-portrait-hero-720.mp4",
+            title: "Mina — 3D Artist Portfolio",
+            category: "creative",
+            badge: "3D Artist Portfolio",
+            bg: "bg-slate-100",
+            accent: "#4F46E5",
+            summary: "A character-driven portfolio for a 3D artist, presenting creative work, services, projects, and contact details.",
+            problem: "A digital artist needs a portfolio that makes their style and character work instantly recognisable.",
+            built: "A bold black-and-white portfolio centred on a 3D character portrait, with clear sections for the artist, pricing, projects, and contact.",
+            result: "A distinctive portfolio that puts the artist's creative identity and work front and centre.",
+          },
+          {
+            id: 9,
+            videoSrc: "My_Work_In_Videos/logistics-freight-hero-720.mp4",
+            title: "Freightline Logistics",
+            category: "creative",
+            badge: "Fast Issue Resolution",
+            bg: "bg-slate-100",
+            accent: "#4F46E5",
+            summary: "A focused logistics website communicating freight services and a commitment to resolving shipping issues quickly.",
+            problem: "Businesses need a clear way to understand a logistics provider's services and get help when shipment issues arise.",
+            built: "A cinematic, transport-led landing page with a direct service message and a focused presentation of the company's logistics offering.",
+            result: "A clear digital introduction that helps customers understand the service and find the right next step.",
+          },
+          {
+            id: 10,
+            videoSrc: "My_Work_In_Videos/noodle-twirl-720.mp4",
+            title: "BAAN Street Eats",
+            category: "food",
+            badge: "Restaurant Reservations",
+            bg: "bg-slate-100",
+            accent: "#4F46E5",
+            summary: "A vibrant restaurant website featuring its food, menu, story, and convenient table reservations.",
+            problem: "Diners want to explore the restaurant's food and atmosphere and make a booking without friction.",
+            built: "A rich, warm-toned restaurant website with menu and story sections, striking food imagery, and a prominent booking action.",
+            result: "An inviting online restaurant experience that makes discovering the menu and reserving a table straightforward.",
+          },
+          {
+            id: 11,
+            videoSrc: "My_Work_In_Videos/obsisidianArea-720.mp4",
+            title: "Obsidian Atelier",
+            category: "creative",
+            badge: "Art & Creative Direction",
+            bg: "bg-slate-100",
+            accent: "#4F46E5",
+            summary: "An editorial creative showcase built around expressive fashion imagery and a distinctive artistic identity.",
+            problem: "An art-led brand needs a digital presentation that feels as expressive and individual as its visual work.",
+            built: "A minimal editorial layout pairing dramatic imagery with concise project storytelling and a refined visual hierarchy.",
+            result: "A striking brand showcase that gives the creative work a strong, recognisable presence.",
+          },
+          {
+            id: 12,
+            videoSrc: "My_Work_In_Videos/orsa-stoneworks-720.mp4",
+            title: "ORSA Stoneworks",
+            category: "creative",
+            badge: "Premium Brand Identity",
+            bg: "bg-slate-100",
+            accent: "#4F46E5",
+            summary: "A minimal digital identity for a premium stoneworks brand, built around a refined and understated presentation.",
+            problem: "A specialist craft brand needs a simple online presence that communicates quality without distracting from its identity.",
+            built: "A restrained dark landing page with a centred ORSA wordmark and carefully balanced supporting details.",
+            result: "A focused brand introduction with a premium, memorable visual identity.",
+          },
+          {
+            id: 13,
+            videoSrc: "My_Work_In_Videos/sourdough-loaf (1).mp4",
+            title: "Sourdough Studio Bakery",
+            category: "food",
+            badge: "Freshly Baked",
+            bg: "bg-slate-100",
+            accent: "#4F46E5",
+            summary: "A clean artisan bakery website celebrating fresh bread, thoughtful ingredients, and the craft of baking.",
+            problem: "The bakery needs its products and craft to make an immediate impression when customers visit online.",
+            built: "A light, minimal homepage with warm bread photography, confident product messaging, and a clear path to explore the bakery.",
+            result: "A fresh, product-led website that puts the bakery's craft and offerings first.",
+          },
+          {
+            id: 14,
+            videoSrc: "My_Work_In_Videos/try-the-look-hero-720.mp4",
+            title: "Nike — Try the Look",
+            category: "retail",
+            badge: "Shop Complete Looks",
+            bg: "bg-slate-100",
+            accent: "#4F46E5",
+            summary: "A fashion shopping concept that lets customers explore styled outfits and shop the individual pieces.",
+            problem: "Shoppers often want outfit inspiration and an easy way to find the products worn together in a look.",
+            built: "A clean, model-led storefront with complete outfit inspiration, selectable products, and a visible shopping summary.",
+            result: "A more visual shopping journey that connects outfit inspiration with product discovery.",
+          },
+          {
+            id: 15,
+            videoSrc: "My_Work_In_Videos/variant-select-store.mp4",
+            title: "Aero Drift Sneakers",
+            category: "retail",
+            badge: "Choose Your Style",
+            bg: "bg-slate-100",
+            accent: "#4F46E5",
+            summary: "A bold sneaker product page showcasing the Aero Drift shoe, its features, and available colour options.",
+            problem: "Online shoppers need clear product details and a useful view of the available styles before choosing a sneaker.",
+            built: "A vibrant product page with a prominent shoe visual, colour selectors, key features, and a clear purchase area.",
+            result: "A focused product experience that makes the sneaker's design and options easy to compare.",
+          },
+        ];
+
+        const grid = document.getElementById("portfolio-grid");
+        const modal = document.getElementById("story-modal");
+        const modalContent = document.getElementById("modal-content");
+
+        function renderPortfolio(filter = "all") {
+          const list =
+            filter === "all"
+              ? examples
+              : examples.filter((item) => item.category === filter);
+          grid.innerHTML = list
+            .map(
+              (item) => `
+          <article class="bg-white rounded-3xl border border-slate-200/80 shadow-soft hover:shadow-lift hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col justify-between group">
+            <div>
+              <!-- Website video preview: original video proportions are preserved -->
+              <div class="portfolio-video-wrap ${item.bg}">
+                <div class="flex items-center justify-between gap-3 px-4 pt-4 pb-3">
+                  <span class="inline-block px-3 py-1 rounded-full bg-white text-ink font-bold text-[11px] shadow-sm">${item.badge}</span>
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Project ${String(item.id).padStart(2, "0")} / 15</span>
+                </div>
+                <div class="portfolio-video-stage">
+                  <video
+                    class="portfolio-video"
+                    src="${item.videoSrc}"
+                    autoplay
+                    muted
+                    loop
+                    playsinline
+                    preload="none"
+                    aria-label="${item.title} website preview"
+                  ></video>
+                  <div class="video-placeholder" aria-hidden="true">
+                    <span>▶</span>
+                    <small>Add video: ${item.videoSrc}</small>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-6">
+                <h3 class="font-display text-xl font-extrabold text-ink group-hover:text-indigoBrand transition-colors">${item.title}</h3>
+                <p class="mt-2 text-sm text-slate-600 leading-relaxed">${item.summary}</p>
+              </div>
+            </div>
+
+            <div class="px-6 pb-6">
+              <button type="button" data-id="${item.id}" class="open-story-btn w-full py-3 rounded-xl bg-cream hover:bg-indigoBrand hover:text-white border border-slate-200 hover:border-indigoBrand font-display font-bold text-sm text-ink transition-all">
+                Read the Simple Story →
+              </button>
+            </div>
+          </article>
+        `,
+            )
+            .join("");
+
+          document.querySelectorAll(".open-story-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const item = examples.find(
+                (x) => x.id === Number(btn.dataset.id),
+              );
+              modalContent.innerHTML = `
+              <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold mb-3">${item.badge}</span>
+              <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-ink mb-2">${item.title}</h3>
+              <p class="text-slate-600 text-sm mb-6">${item.summary}</p>
+              <div class="space-y-4">
+                <div class="bg-rose-50/70 border border-rose-100 rounded-2xl p-4">
+                  <p class="text-xs font-extrabold uppercase text-rose-600 mb-1">1. The Problem</p>
+                  <p class="text-sm text-slate-700">${item.problem}</p>
+                </div>
+                <div class="bg-indigo-50/70 border border-indigo-100 rounded-2xl p-4">
+                  <p class="text-xs font-extrabold uppercase text-indigoBrand mb-1">2. What We Built</p>
+                  <p class="text-sm text-slate-700">${item.built}</p>
+                </div>
+                <div class="bg-emerald-50/70 border border-emerald-100 rounded-2xl p-4">
+                  <p class="text-xs font-extrabold uppercase text-emeraldBrand mb-1">3. The Result</p>
+                  <p class="text-sm font-bold text-ink">${item.result}</p>
+                </div>
+              </div>
+            `;
+              modal.classList.add("open");
+            });
+          });
+        }
+
+        document
+          .getElementById("close-modal")
+          .addEventListener("click", () => modal.classList.remove("open"));
+        modal.addEventListener("click", (e) => {
+          if (e.target === modal) modal.classList.remove("open");
+        });
+
+        document.querySelectorAll(".filter-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll(".filter-btn").forEach((b) => {
+              b.className =
+                "filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-ink transition-all";
+            });
+            btn.className =
+              "filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigoBrand text-white transition-all";
+            renderPortfolio(btn.dataset.filter);
+          });
+        });
+
+        renderPortfolio("all");
+
+        /* Play videos when their cards are visible; pause off-screen videos to save bandwidth. */
+        const portfolioVideoObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              const video = entry.target;
+              if (entry.isIntersecting) {
+                video.play().catch(() => {
+                  // Autoplay may be blocked by browser settings or device power-saving settings.
+                });
+              } else {
+                video.pause();
+              }
+            });
+          },
+          { threshold: 0.25 },
+        );
+
+        function observePortfolioVideos() {
+          document.querySelectorAll(".portfolio-video").forEach((video) => {
+            if (!video.dataset.observed) {
+              video.dataset.observed = "true";
+              video.addEventListener(
+                "loadedmetadata",
+                () => {
+                  if (video.videoWidth && video.videoHeight) {
+                    const stage = video.parentElement;
+                    stage.style.aspectRatio = `${video.videoWidth} / ${video.videoHeight}`;
+                  }
+                },
+                { once: true },
+              );
+              video.addEventListener(
+                "loadeddata",
+                () => video.classList.add("is-loaded"),
+                { once: true },
+              );
+              video.addEventListener(
+                "error",
+                () => {
+                  const placeholder = video.nextElementSibling;
+                  if (placeholder)
+                    placeholder.querySelector("small").textContent =
+                      `Video not found — add your file at: ${video.getAttribute("src")}`;
+                },
+                { once: true },
+              );
+              portfolioVideoObserver.observe(video);
+            }
+          });
+        }
+        observePortfolioVideos();
+
+        // Filtering rebuilds the cards, so attach the observer to the newly-created videos.
+        document.querySelectorAll(".filter-btn").forEach((btn) => {
+          btn.addEventListener("click", () =>
+            requestAnimationFrame(observePortfolioVideos),
+          );
+        });
+
+        /* 7. Friendly Cost Guide Calculator */
+        let basePrice = 18000,
+          baseWeeks = 2,
+          sizeMult = 1,
+          extraWeeks = 0;
+        const estPriceEl = document.getElementById("est-price");
+        const estTimeEl = document.getElementById("est-time");
+
+        function updateCostGuide() {
+          let extrasTotal = 0;
+          document.querySelectorAll(".est-extra:checked").forEach((cb) => {
+            extrasTotal += Number(cb.dataset.price);
+          });
+          const low =
+            Math.round((basePrice * sizeMult + extrasTotal) / 1000) * 1000;
+          const high = low + Math.round((low * 0.22) / 1000) * 1000;
+          const w = baseWeeks + extraWeeks;
+          estPriceEl.textContent = `₹${low.toLocaleString("en-IN")} – ₹${high.toLocaleString("en-IN")}`;
+          estTimeEl.textContent = `${w} – ${w + 1} Weeks`;
+        }
+
+        document.querySelectorAll(".est-type").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll(".est-type").forEach((b) => {
+              b.className =
+                "est-type text-left p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-slate-300 transition-all";
+            });
+            btn.className =
+              "est-type active text-left p-4 rounded-2xl border-2 border-indigoBrand bg-indigo-50/70 transition-all";
+            basePrice = Number(btn.dataset.price);
+            baseWeeks = Number(btn.dataset.weeks);
+            updateCostGuide();
+          });
+        });
+
+        document.querySelectorAll(".est-size").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll(".est-size").forEach((b) => {
+              b.className =
+                "est-size p-3 rounded-2xl border-2 border-slate-200 bg-white hover:border-slate-300 text-center transition-all";
+            });
+            btn.className =
+              "est-size active p-3 rounded-2xl border-2 border-indigoBrand bg-indigo-50/70 text-center transition-all";
+            sizeMult = Number(btn.dataset.mult);
+            extraWeeks = Number(btn.dataset.extraWeeks);
+            updateCostGuide();
+          });
+        });
+
+        document
+          .querySelectorAll(".est-extra")
+          .forEach((cb) => cb.addEventListener("change", updateCostGuide));
+
+        document
+          .getElementById("send-estimate-btn")
+          .addEventListener("click", () => {
+            const typeLabel =
+              document.querySelector(".est-type.active").dataset.label;
+            const sizeLabel =
+              document.querySelector(".est-size.active").dataset.label;
+            const extras = Array.from(
+              document.querySelectorAll(".est-extra:checked"),
+            ).map((c) => c.dataset.label);
+            document.getElementById("client-note").value =
+              `Hi GS! I'm interested in ${typeLabel} (${sizeLabel}).` +
+              (extras.length ? ` Helpful extras: ${extras.join(", ")}.` : "") +
+              ` Estimate shown: ${estPriceEl.textContent}.`;
+            document
+              .getElementById("contact")
+              .scrollIntoView({ behavior: "smooth" });
+            showToast("Your estimate is copied into the message box below!");
+          });
+
+        /* 8. Contact Form & Quick WhatsApp Button */
+        document
+          .getElementById("contact-form")
+          .addEventListener("submit", (e) => {
+            e.preventDefault();
+            e.target.reset();
+            showToast("Thank you! GS will call or message you shortly.");
+          });
+
+        document
+          .getElementById("quick-whatsapp-btn")
+          .addEventListener("click", () => {
+            showToast(
+              "WhatsApp quick chat ready! Add your number in the form.",
+            );
+            document.getElementById("client-phone").focus();
+          });
+      });
+    </script>
+  </body>
+</html>
