@@ -202,11 +202,13 @@
 
       /* Toast */
       #toast {
+        pointer-events: none;
         transform: translateY(130%);
         opacity: 0;
         transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
       }
       #toast.show {
+        pointer-events: auto;
         transform: translateY(0);
         opacity: 1;
       }
@@ -286,7 +288,7 @@
         position: fixed;
         right: 16px;
         bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-        z-index: 90;
+        z-index: 120;
         display: flex;
         align-items: center;
         gap: 10px;
@@ -334,6 +336,73 @@
       .via-option input:checked + .via-card.wa { border-color: #25d366; background: #ecfdf5; }
       .via-option input:checked + .via-card.em { border-color: #4f46e5; background: #eef2ff; }
       .via-option input:focus-visible + .via-card { outline: 2px solid #4f46e5; outline-offset: 2px; }
+
+      /* ===== Scroll progress bar ===== */
+      #scroll-progress {
+        position: fixed; top: 0; left: 0; height: 4px; width: 100%;
+        z-index: 200; background: rgba(79, 70, 229, 0.08); pointer-events: none;
+      }
+      #scroll-progress-bar {
+        height: 100%; width: 0%;
+        background: linear-gradient(90deg, #4f46e5, #10b981, #f59e0b);
+        border-radius: 0 4px 4px 0;
+        box-shadow: 0 0 12px rgba(79, 70, 229, 0.5);
+        transition: width 0.1s linear;
+      }
+
+      /* ===== Live section guide (desktop dots) ===== */
+      #section-dots {
+        position: fixed; right: 18px; top: 50%; transform: translateY(-50%);
+        z-index: 80; display: none; flex-direction: column; gap: 14px;
+        padding: 12px 8px; border-radius: 9999px;
+        background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(15, 23, 42, 0.08);
+        box-shadow: 0 12px 35px -10px rgba(15, 23, 42, 0.15);
+      }
+      @media (min-width: 1024px) { #section-dots { display: flex; } }
+      .sdot { position: relative; width: 12px; height: 12px; border-radius: 9999px;
+        background: #cbd5e1; transition: all 0.25s ease; display: block; }
+      .sdot:hover { background: #818cf8; transform: scale(1.2); }
+      .sdot.active { background: #4f46e5; transform: scale(1.35);
+        box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.18); }
+      .sdot span {
+        position: absolute; right: 26px; top: 50%; transform: translateY(-50%) translateX(6px);
+        background: #0f172a; color: #fff; font: 700 12px "Plus Jakarta Sans", sans-serif;
+        padding: 6px 10px; border-radius: 10px; white-space: nowrap;
+        opacity: 0; pointer-events: none; transition: all 0.2s ease;
+      }
+      .sdot:hover span, .sdot.active span { opacity: 1; transform: translateY(-50%) translateX(0); }
+      .sdot:not(:hover):not(.active) span { opacity: 0; }
+
+      /* ===== Live section chip (mobile + tablet) ===== */
+      #section-chip {
+        position: fixed; left: 12px; bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+        z-index: 80; display: flex; align-items: center; gap: 10px;
+        max-width: calc(100vw - 96px);
+        background: rgba(15, 23, 42, 0.92); color: #fff;
+        padding: 9px 14px 9px 10px; border-radius: 9999px;
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.3);
+        font-family: "Plus Jakarta Sans", sans-serif;
+      }
+      @media (min-width: 1024px) { #section-chip { display: none; } }
+      #section-chip .ring {
+        --p: 0; width: 30px; height: 30px; border-radius: 9999px; flex-shrink: 0;
+        background: conic-gradient(#10b981 calc(var(--p) * 1%), rgba(255,255,255,0.18) 0);
+        display: grid; place-items: center; position: relative;
+      }
+      #section-chip .ring::after { content: ""; position: absolute; inset: 4px;
+        border-radius: 9999px; background: #0f172a; }
+      #section-chip .ring b { position: relative; z-index: 1; font-size: 9px; font-weight: 800; }
+      #section-chip .txt { min-width: 0; line-height: 1.15; }
+      #section-chip .txt small { display: block; font-size: 10px; color: #94a3b8; font-weight: 600; }
+      #section-chip .txt strong { display: block; font-size: 13px; font-weight: 800;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+      /* Active link in the top menu */
+      header nav a.nav-active { color: #4f46e5; position: relative; }
+      header nav a.nav-active::after { content: ""; position: absolute; left: 0; right: 0; bottom: -8px;
+        height: 3px; border-radius: 3px; background: #4f46e5; }
 
       /* ===== Extra mobile polish ===== */
       html { -webkit-text-size-adjust: 100%; }
@@ -2446,6 +2515,28 @@
       </div>
     </div>
 
+    <!-- SCROLL PROGRESS BAR -->
+    <div id="scroll-progress" aria-hidden="true"><div id="scroll-progress-bar"></div></div>
+
+    <!-- LIVE SECTION GUIDE (desktop dots) -->
+    <nav id="section-dots" aria-label="Page sections">
+      <a href="#home" class="sdot" data-target="home" aria-label="Home"><span>Home</span></a>
+      <a href="#what-we-build" class="sdot" data-target="what-we-build" aria-label="What We Build"><span>What We Build</span></a>
+      <a href="#how-it-works" class="sdot" data-target="how-it-works" aria-label="How It Works"><span>How It Works</span></a>
+      <a href="#our-work" class="sdot" data-target="our-work" aria-label="Our Work"><span>Our Work</span></a>
+      <a href="#cost-guide" class="sdot" data-target="cost-guide" aria-label="Cost Guide"><span>Cost Guide</span></a>
+      <a href="#contact" class="sdot" data-target="contact" aria-label="Contact"><span>Contact</span></a>
+    </nav>
+
+    <!-- LIVE SECTION CHIP (mobile/tablet) -->
+    <div id="section-chip" aria-live="polite">
+      <div class="ring" id="chip-ring"><b id="chip-pct">0%</b></div>
+      <div class="txt">
+        <small id="chip-step">Section 1 of 6</small>
+        <strong id="chip-name">Home</strong>
+      </div>
+    </div>
+
     <!-- FLOATING WHATSAPP BUTTON (always visible) -->
     <a
       href="https://wa.me/919965610028?text=Hi%20GS%2C%20I%20visited%20your%20website%20and%20want%20to%20talk%20about%20a%20project."
@@ -3017,6 +3108,58 @@
           });
 
         /* 8. Contact Form & Quick WhatsApp Button */
+        /* Scroll progress + live section guide */
+        (function () {
+          const sections = [
+            ["home", "Home"],
+            ["what-we-build", "What We Build"],
+            ["how-it-works", "How It Works"],
+            ["our-work", "Our Work"],
+            ["cost-guide", "Cost Guide"],
+            ["contact", "Contact"],
+          ].map(([id, name]) => ({ id, name, el: document.getElementById(id) }))
+           .filter((x) => x.el);
+
+          const bar = document.getElementById("scroll-progress-bar");
+          const ring = document.getElementById("chip-ring");
+          const pctEl = document.getElementById("chip-pct");
+          const stepEl = document.getElementById("chip-step");
+          const nameEl = document.getElementById("chip-name");
+          const dots = document.querySelectorAll(".sdot");
+          const navLinks = document.querySelectorAll("header nav a");
+          let ticking = false;
+
+          function update() {
+            const doc = document.documentElement;
+            const max = doc.scrollHeight - window.innerHeight;
+            const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+            bar.style.width = pct + "%";
+            ring.style.setProperty("--p", pct);
+            pctEl.textContent = Math.round(pct) + "%";
+
+            const probe = window.innerHeight * 0.35;
+            let idx = 0;
+            sections.forEach((sec, i) => {
+              if (sec.el.getBoundingClientRect().top <= probe) idx = i;
+            });
+            if (max > 0 && window.scrollY >= max - 4) idx = sections.length - 1;
+
+            const cur = sections[idx];
+            stepEl.textContent = `Section ${idx + 1} of ${sections.length}`;
+            nameEl.textContent = cur.name;
+            dots.forEach((d) => d.classList.toggle("active", d.dataset.target === cur.id));
+            navLinks.forEach((a) =>
+              a.classList.toggle("nav-active", a.getAttribute("href") === "#" + cur.id),
+            );
+            ticking = false;
+          }
+          window.addEventListener("scroll", () => {
+            if (!ticking) { ticking = true; requestAnimationFrame(update); }
+          }, { passive: true });
+          window.addEventListener("resize", update);
+          update();
+        })();
+
         const WA_NUMBER = "919965610028";
         const MAIL_TO = "ganeshansudhakar01@gmail.com";
         const form = document.getElementById("contact-form");
