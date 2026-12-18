@@ -167,7 +167,18 @@
       .ba-container {
         position: relative;
         user-select: none;
-        touch-action: none;
+        touch-action: pan-y; /* vertical page scroll still works; horizontal swipe moves the slider */
+        -webkit-user-select: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+      /* Bigger invisible grab area around the thin handle line */
+      .ba-handle::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: -22px;
+        right: -22px;
       }
       .ba-after {
         clip-path: inset(0 0 0 50%);
@@ -2642,33 +2653,47 @@
           baHandle.style.left = `${percent}%`;
         }
 
-        baHandle.addEventListener("mousedown", () => {
-          isDragging = true;
-        });
-        window.addEventListener("mouseup", () => {
-          isDragging = false;
-        });
-        window.addEventListener("mousemove", (e) => {
-          if (isDragging) setSliderPos(e.clientX);
+        /* Pointer-based drag: mouse drags the handle; touch needs a clear
+           horizontal swipe, so normal up/down scrolling is never blocked. */
+        let startX = 0,
+          startY = 0,
+          pointerType = "mouse",
+          swiping = false;
+
+        baSlider.addEventListener("pointerdown", (e) => {
+          pointerType = e.pointerType;
+          startX = e.clientX;
+          startY = e.clientY;
+          swiping = false;
+          isDragging = e.pointerType !== "touch" && baHandle.contains(e.target);
         });
 
-        baHandle.addEventListener(
-          "touchstart",
-          () => {
-            isDragging = true;
-          },
-          { passive: true },
-        );
-        window.addEventListener("touchend", () => {
-          isDragging = false;
+        baSlider.addEventListener("pointermove", (e) => {
+          if (e.pointerType === "touch") {
+            if (!(e.buttons & 1) && e.pressure === 0) return;
+            const dx = Math.abs(e.clientX - startX);
+            const dy = Math.abs(e.clientY - startY);
+            if (!swiping && dx > 8 && dx > dy) swiping = true;
+            if (swiping) setSliderPos(e.clientX);
+          } else if (isDragging) {
+            setSliderPos(e.clientX);
+          }
         });
-        window.addEventListener(
-          "touchmove",
-          (e) => {
-            if (isDragging && e.touches[0]) setSliderPos(e.touches[0].clientX);
-          },
-          { passive: true },
+
+        window.addEventListener("pointermove", (e) => {
+          if (isDragging && e.pointerType !== "touch") setSliderPos(e.clientX);
+        });
+        ["pointerup", "pointercancel"].forEach((evt) =>
+          window.addEventListener(evt, () => {
+            isDragging = false;
+            swiping = false;
+          }),
         );
+
+        /* Tap anywhere on the slider (not just the handle) to jump there */
+        baSlider.addEventListener("click", (e) => {
+          if (pointerType === "touch" && !swiping) setSliderPos(e.clientX);
+        });
 
         /* 6. Visual Portfolio Data, Filtering & Story Modal
          Video files are stored in My_Work_In_Videos/.
