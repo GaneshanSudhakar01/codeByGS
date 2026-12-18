@@ -280,6 +280,72 @@
       .modal-backdrop.open .modal-panel {
         transform: scale(1) translateY(0);
       }
+
+      /* ===== Floating WhatsApp button ===== */
+      .wa-float {
+        position: fixed;
+        right: 16px;
+        bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+        z-index: 90;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: #25d366;
+        color: #fff;
+        border-radius: 9999px;
+        padding: 14px;
+        box-shadow: 0 10px 30px rgba(37, 211, 102, 0.45);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        text-decoration: none;
+      }
+      .wa-float:hover { transform: translateY(-3px) scale(1.03); }
+      .wa-float svg { width: 30px; height: 30px; flex-shrink: 0; position: relative; z-index: 1; }
+      .wa-float .wa-label {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-weight: 700;
+        font-size: 14px;
+        display: none;
+        padding-right: 6px;
+        position: relative;
+        z-index: 1;
+      }
+      .wa-float::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 9999px;
+        background: #25d366;
+        animation: pulseRing 2.2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        z-index: 0;
+      }
+      @media (min-width: 640px) {
+        .wa-float { right: 24px; bottom: 24px; padding: 14px 18px; }
+        .wa-float .wa-label { display: inline; }
+      }
+
+      /* Send-via choice */
+      .via-option input { position: absolute; opacity: 0; pointer-events: none; }
+      .via-option .via-card {
+        display: flex; align-items: center; gap: 10px;
+        padding: 12px 14px; border-radius: 16px; background: #fff;
+        border: 2px solid #e2e8f0; font-weight: 700; font-size: 14px;
+        cursor: pointer; transition: all 0.2s ease; min-height: 52px;
+      }
+      .via-option input:checked + .via-card.wa { border-color: #25d366; background: #ecfdf5; }
+      .via-option input:checked + .via-card.em { border-color: #4f46e5; background: #eef2ff; }
+      .via-option input:focus-visible + .via-card { outline: 2px solid #4f46e5; outline-offset: 2px; }
+
+      /* ===== Extra mobile polish ===== */
+      html { -webkit-text-size-adjust: 100%; }
+      img, video, svg { max-width: 100%; }
+      input, textarea, select, button { font-size: 16px; } /* stops iOS zoom on focus */
+      @media (max-width: 639px) {
+        #toast { left: 16px; right: 16px; bottom: calc(88px + env(safe-area-inset-bottom, 0px)); max-width: none; }
+        #contact form { padding: 1.25rem; }
+        footer { padding-bottom: 5.5rem; }
+        .modal-panel { padding: 1.25rem; }
+        h1 { word-break: break-word; }
+      }
     </style>
   </head>
   <body class="bg-cream text-ink antialiased">
@@ -2191,7 +2257,7 @@
             <!-- Quick Chat Cards -->
             <div class="mt-8 space-y-4">
               <a
-                href="mailto:hello@codebygs.com"
+                href="mailto:ganeshansudhakar01@gmail.com"
                 class="flex items-center gap-4 p-4 rounded-2xl bg-cream border border-slate-200 hover:border-indigoBrand transition-colors"
               >
                 <div
@@ -2215,14 +2281,16 @@
                   <p class="text-xs font-bold uppercase text-slate-400">
                     Email GS Directly
                   </p>
-                  <p class="font-display font-bold text-ink">
-                    hello@codebygs.com
+                  <p class="font-display font-bold text-ink break-all">
+                    ganeshansudhakar01@gmail.com
                   </p>
                 </div>
               </a>
 
-              <button
-                type="button"
+              <a
+                href="https://wa.me/919965610028?text=Hi%20GS%2C%20I%20visited%20your%20website%20and%20want%20to%20talk%20about%20a%20project."
+                target="_blank"
+                rel="noopener"
                 id="quick-whatsapp-btn"
                 class="w-full text-left flex items-center gap-4 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 hover:border-emeraldBrand transition-colors"
               >
@@ -2243,7 +2311,7 @@
                     Usually replies in 15 mins
                   </p>
                 </div>
-              </button>
+              </a>
             </div>
           </div>
 
@@ -2298,11 +2366,33 @@
                 ></textarea>
               </div>
 
+              <fieldset>
+                <legend class="block text-sm font-bold text-ink mb-2">
+                  How should we send your message?
+                </legend>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <label class="via-option relative block">
+                    <input type="radio" name="send-via" value="whatsapp" checked />
+                    <span class="via-card wa">
+                      <svg class="w-5 h-5 text-[#25d366]" fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 004.74 1.21c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2zm5.8 14.12c-.25.69-1.43 1.32-1.97 1.37-.5.05-1.13.07-1.82-.11a16.6 16.6 0 01-1.65-.61c-2.9-1.25-4.79-4.17-4.94-4.37-.14-.2-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.25.6.85 2.07.92 2.22.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.3.77 1.27 1.65 2.05 1.13 1 2.09 1.31 2.39 1.46.3.15.47.12.65-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.5.22.57.35.07.12.07.72-.18 1.41z"/></svg>
+                      WhatsApp
+                    </span>
+                  </label>
+                  <label class="via-option relative block">
+                    <input type="radio" name="send-via" value="email" />
+                    <span class="via-card em">
+                      <svg class="w-5 h-5 text-indigoBrand" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                      Email
+                    </span>
+                  </label>
+                </div>
+              </fieldset>
+
               <button
                 type="submit"
                 class="w-full bg-indigoBrand hover:bg-indigo-700 text-white font-display font-bold text-base py-4 rounded-2xl shadow-lg shadow-indigo-500/25 transition-all hover:-translate-y-0.5"
               >
-                Send Friendly Message ✨
+                <span id="submit-label">Send on WhatsApp ✨</span>
               </button>
             </form>
           </div>
@@ -2356,10 +2446,22 @@
       </div>
     </div>
 
+    <!-- FLOATING WHATSAPP BUTTON (always visible) -->
+    <a
+      href="https://wa.me/919965610028?text=Hi%20GS%2C%20I%20visited%20your%20website%20and%20want%20to%20talk%20about%20a%20project."
+      target="_blank"
+      rel="noopener"
+      class="wa-float"
+      aria-label="Chat with us on WhatsApp"
+    >
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 004.74 1.21c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2zm5.8 14.12c-.25.69-1.43 1.32-1.97 1.37-.5.05-1.13.07-1.82-.11a16.6 16.6 0 01-1.65-.61c-2.9-1.25-4.79-4.17-4.94-4.37-.14-.2-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.25.6.85 2.07.92 2.22.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.3.77 1.27 1.65 2.05 1.13 1 2.09 1.31 2.39 1.46.3.15.47.12.65-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.5.22.57.35.07.12.07.72-.18 1.41z"/></svg>
+      <span class="wa-label">Chat on WhatsApp</span>
+    </a>
+
     <!-- FRIENDLY TOAST NOTIFICATION -->
     <div
       id="toast"
-      class="fixed bottom-6 right-6 z-[110] bg-ink text-white px-5 py-4 rounded-2xl shadow-2xl flex items-center gap-3 max-w-sm"
+      class="fixed bottom-24 right-6 z-[110] bg-ink text-white px-5 py-4 rounded-2xl shadow-2xl flex items-center gap-3 max-w-sm"
     >
       <span
         class="w-7 h-7 rounded-full bg-emeraldBrand text-white flex items-center justify-center font-bold text-sm shrink-0"
@@ -2915,22 +3017,46 @@
           });
 
         /* 8. Contact Form & Quick WhatsApp Button */
-        document
-          .getElementById("contact-form")
-          .addEventListener("submit", (e) => {
-            e.preventDefault();
-            e.target.reset();
-            showToast("Thank you! GS will call or message you shortly.");
-          });
+        const WA_NUMBER = "919965610028";
+        const MAIL_TO = "ganeshansudhakar01@gmail.com";
+        const form = document.getElementById("contact-form");
+        const submitLabel = document.getElementById("submit-label");
 
-        document
-          .getElementById("quick-whatsapp-btn")
-          .addEventListener("click", () => {
-            showToast(
-              "WhatsApp quick chat ready! Add your number in the form.",
+        form.querySelectorAll('input[name="send-via"]').forEach((r) =>
+          r.addEventListener("change", () => {
+            submitLabel.textContent =
+              r.value === "whatsapp"
+                ? "Send on WhatsApp ✨"
+                : "Send by Email ✨";
+          }),
+        );
+
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const name = document.getElementById("client-name").value.trim();
+          const phone = document.getElementById("client-phone").value.trim();
+          const note = document.getElementById("client-note").value.trim();
+          const via = form.querySelector('input[name="send-via"]:checked').value;
+
+          if (via === "whatsapp") {
+            const text =
+              `*New enquiry from CodeByGS website*\n\n` +
+              `*Name:* ${name}\n*Phone/WhatsApp:* ${phone}\n*Need:* ${note}`;
+            window.open(
+              `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`,
+              "_blank",
+              "noopener",
             );
-            document.getElementById("client-phone").focus();
-          });
+            showToast("Opening WhatsApp — just tap Send to deliver your message!");
+          } else {
+            const subject = `New website enquiry from ${name}`;
+            const body = `Name: ${name}\nPhone/WhatsApp: ${phone}\n\nWhat I need:\n${note}`;
+            window.location.href = `mailto:${MAIL_TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            showToast("Opening your email app — just tap Send!");
+          }
+          form.reset();
+          submitLabel.textContent = "Send on WhatsApp ✨";
+        });
       });
     </script>
   </body>
